@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Vibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08080f;--bg2:#0e0e1a;--bg3:#151525;--card:#111120;--card2:#191930;
+  --b1:rgba(255,255,255,.07);--b2:rgba(255,255,255,.13);
+  --tx:#ebebf5;--mu:#6868a0;--mu2:#9090c0;
+  --pu:#a78bfa;--pu2:#7c3aed;--pu3:#4c1d95;
+  --gr:#34d399;--gr2:#065f46;
+  --pk:#f472b6;--am:#fbbf24;--re:#f87171;--bl:#60a5fa;
+  --r:12px;--r2:18px;
+}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'Vazirmatn',sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+.app{display:flex;flex-direction:column;height:100vh;max-width:430px;margin:0 auto;background:var(--bg)}
+/* HEADER */
+.hdr{padding:11px 16px 9px;display:flex;align-items:center;justify-content:space-between;border-bottom:.5px solid var(--b1);background:var(--bg2);flex-shrink:0;z-index:10}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}.logo em{color:var(--pu);font-style:normal}
+.hdr-r{display:flex;align-items:center;gap:7px}
+.pill{display:flex;align-items:center;gap:4px;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:500;border:.5px solid}
+.pill.xp{background:rgba(124,58,237,.12);border-color:rgba(167,139,250,.25);color:var(--pu)}
+.pill.co{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.22);color:var(--am)}
+.hbtn{background:none;border:none;cursor:pointer;color:var(--mu);font-size:21px;padding:2px;position:relative}
+.ndot{position:absolute;top:0;right:0;width:6px;height:6px;background:var(--re);border-radius:50%;border:1.5px solid var(--bg2)}
+/* OFFLINE */
+.offbar{background:rgba(248,113,113,.09);border-bottom:.5px solid rgba(248,113,113,.2);padding:5px 14px;font-size:11px;color:var(--re);display:none;align-items:center;gap:7px;flex-shrink:0}
+.offbar.on{display:flex}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sdot.on{background:var(--gr)}.sdot.off{background:var(--re)}
+/* NAV */
+.nav{display:flex;border-top:.5px solid var(--b1);background:var(--bg2);flex-shrink:0}
+.nb{flex:1;padding:8px 0 5px;background:none;border:none;cursor:pointer;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;font-family:'Vazirmatn',sans-serif;transition:color .12s;position:relative}
+.nb i{font-size:19px}.nb s{font-size:9px;text-decoration:none}.nb.on{color:var(--pu)}
+.nbadge{position:absolute;top:4px;right:calc(50% - 14px);min-width:16px;height:16px;border-radius:8px;font-size:9px;color:#fff;display:none;align-items:center;justify-content:center;padding:0 3px;border:1.5px solid var(--bg2)}
+.nbadge.on{display:flex}
+/* CONTENT */
+.content{flex:1;overflow:hidden;position:relative}
+.page{position:absolute;inset:0;overflow-y:auto;display:none;padding-bottom:4px}
+.page.on{display:block}
+.page::-webkit-scrollbar{width:2px}.page::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+/* SHARED */
+.sec{padding:13px 16px 7px;font-size:10px;font-weight:600;color:var(--mu);letter-spacing:1.1px;text-transform:uppercase}
+.bsp{height:90px}
+.chips{display:flex;gap:7px;padding:8px 14px 6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:5px 13px;border-radius:20px;border:.5px solid var(--b2);font-size:12px;cursor:pointer;white-space:nowrap;background:var(--bg3);color:var(--mu);transition:all .13s;flex-shrink:0;font-family:'Vazirmatn',sans-serif}
+.chip.on{background:var(--pu2);border-color:var(--pu);color:#fff}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px 14px}
+.sbox{background:var(--card);border:.5px solid var(--b1);border-radius:var(--r);padding:13px}
+.slbl{font-size:10px;color:var(--mu)}.sval{font-size:20px;font-weight:700;margin-top:4px}
+/* TOGGLE */
+.stgl{position:relative;display:inline-block;width:40px;height:22px}
+.stgl input{opacity:0;width:0;height:0;position:absolute}
+.stgl-s{position:absolute;inset:0;background:var(--bg3);border-radius:11px;cursor:pointer;transition:background .2s;border:.5px solid var(--b2)}
+.stgl-s:before{content:'';position:absolute;height:16px;width:16px;left:2px;bottom:2px;background:var(--mu);border-radius:50%;transition:all .2s}
+.stgl input:checked+.stgl-s{background:var(--pu2);border-color:var(--pu2)}
+.stgl input:checked+.stgl-s:before{transform:translateX(18px);background:#fff}
+/* TRACK CARD */
+.tc{margin:0 14px 10px;border-radius:var(--r2);background:var(--card);border:.5px solid var(--b1);overflow:hidden;transition:border-color .12s}
+.tc:hover{border-color:var(--b2)}
+.tctop{display:flex;align-items:center;gap:11px;padding:13px 13px 7px}
+.tccov{width:52px;height:52px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--bg3);overflow:hidden;position:relative}
+.tccov img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tcinfo{flex:1;min-width:0}
+.tct{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tca{font-size:12px;color:var(--mu);margin-top:2px;cursor:pointer}
+.tca:hover{color:var(--pu)}
+.tcm{display:flex;gap:5px;margin-top:5px;align-items:center;flex-wrap:wrap}
+.bdg{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:500}
+.bhot{background:rgba(248,113,113,.13);color:var(--re)}.bnew{background:rgba(52,211,153,.13);color:var(--gr)}
+.bsp2{background:rgba(96,165,250,.13);color:var(--bl)}.bloc{background:rgba(251,191,36,.13);color:var(--am)}
+.bmv{background:rgba(248,113,113,.13);color:var(--re);cursor:pointer}
+/* WAVEFORM */
+.wvwrap{height:30px;padding:0 13px 5px;display:flex;align-items:center;gap:1.5px;cursor:pointer}
+.wvb{flex:1;border-radius:1.5px;background:rgba(255,255,255,.09);transition:background .05s}
+.wvb.p{background:var(--pu)}.wvb.c{background:var(--pu);animation:wvp .5s ease infinite alternate}
+@keyframes wvp{from{opacity:.5}to{opacity:1}}
+.tprog{height:2px;background:var(--bg3);margin:0 13px 7px;border-radius:1px;cursor:pointer;overflow:hidden}
+.tpfill{height:100%;background:var(--pu);width:0%;transition:width .3s}
+/* ACTIONS */
+.tcacts{display:flex;align-items:center;padding:0 9px 9px;gap:2px}
+.abtn{background:none;border:none;cursor:pointer;color:var(--mu);font-size:21px;padding:5px;border-radius:8px;transition:color .1s,background .1s}
+.abtn:hover{background:var(--bg3);color:var(--tx)}
+.abtn.liked{color:var(--pk)}.abtn.saved{color:var(--pu)}.abtn.caching{color:var(--am)}.abtn.cached{color:var(--gr)}
+.pbtn{margin-right:auto;width:35px;height:35px;border-radius:50%;background:var(--pu2);border:none;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .1s,background .15s}
+.pbtn:active{transform:scale(.9)}.pbtn.on{background:var(--gr2);border:1.5px solid var(--gr);color:var(--gr)}
+/* EARN */
+.erow{margin:0 13px 10px;display:flex;align-items:center;gap:7px;background:rgba(251,191,36,.05);border:.5px solid rgba(251,191,36,.18);border-radius:8px;padding:6px 11px}
+.erow span{font-size:11px;color:var(--am)}
+.erow.early{background:rgba(52,211,153,.05);border-color:rgba(52,211,153,.18)}.erow.early span{color:var(--gr)}
+.dlprog{margin:0 13px 8px;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;display:none}
+.dlpfill{height:100%;background:var(--gr);border-radius:2px;transition:width .2s}
+/* AF BAR */
+.afbar{margin:6px 14px 4px;display:flex;align-items:center;gap:7px;background:rgba(52,211,153,.06);border:.5px solid rgba(52,211,153,.2);border-radius:8px;padding:5px 12px}
+.afdot{width:6px;height:6px;background:var(--gr);border-radius:50%;flex-shrink:0;animation:afp 2s infinite}
+@keyframes afp{0%,100%{opacity:1}50%{opacity:.3}}
+.afbar span{font-size:11px;color:var(--gr)}
+/* VIDEO PAGE */
+.vc{margin:0 14px 14px;border-radius:var(--r2);background:var(--card);border:.5px solid var(--b1);overflow:hidden;cursor:pointer;transition:border-color .12s}
+.vc:hover{border-color:var(--b2)}
+.vthumb{height:190px;position:relative;overflow:hidden}
+.vtcenter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vtpbtn{width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .15s}
+.vc:hover .vtpbtn{transform:scale(1.08)}
+.vttl{position:absolute;top:8px;right:10px}
+.vttr{position:absolute;top:8px;left:10px}
+.vtbl{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.7);border-radius:4px;font-size:10px;padding:2px 7px;color:#fff}
+.vtbr{position:absolute;bottom:8px;left:10px;background:rgba(251,191,36,.85);border-radius:6px;font-size:9px;padding:2px 7px;color:#000;font-weight:600}
+.vcinfo{padding:12px 13px 13px}
+.vct{font-size:14px;font-weight:500}.vca{font-size:12px;color:var(--mu);margin-top:3px}
+.vcmeta{display:flex;align-items:center;gap:8px;margin-top:7px}
+/* VIDEO PLAYER */
+.vov{position:fixed;inset:0;background:#000;z-index:80;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .25s}
+.vov.on{opacity:1;pointer-events:all}
+.vhdr{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);position:absolute;top:0;left:0;right:0;z-index:2}
+.vback{background:none;border:none;cursor:pointer;color:#fff;font-size:22px;padding:4px}
+.vtitle{flex:1;font-size:14px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcbdg{background:rgba(251,191,36,.2);border:.5px solid rgba(251,191,36,.4);border-radius:12px;padding:4px 10px;font-size:11px;color:var(--am);white-space:nowrap}
+.vscreen{width:100%;flex:1;display:flex;align-items:center;justify-content:center;background:#000;position:relative;cursor:pointer}
+.vscreen video{width:100%;height:100%;object-fit:contain}
+.vscreen canvas{width:100%;height:100%;display:block}
+.vpov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);transition:opacity .2s}
+.vpov.hide{opacity:0;pointer-events:none}
+.vpicobox{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.vbottom{padding:12px 14px 20px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);position:absolute;bottom:0;left:0;right:0}
+.vpbar{height:4px;background:rgba(255,255,255,.2);border-radius:2px;cursor:pointer;margin-bottom:10px}
+.vpfill{height:100%;background:var(--re);border-radius:2px;transition:width .3s}
+.vctrl{display:flex;align-items:center;gap:12px}
+.vcbtn{background:none;border:none;cursor:pointer;color:#fff;font-size:22px;padding:3px}
+.vcbtn.main{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(255,255,255,.25)}
+.vtime{font-size:12px;color:rgba(255,255,255,.7);flex:1;text-align:center}
+.vqual{font-size:10px;color:rgba(255,255,255,.5);padding:3px 8px;border-radius:6px;border:.5px solid rgba(255,255,255,.15);cursor:pointer}
+.verow{background:rgba(251,191,36,.15);border:.5px solid rgba(251,191,36,.3);border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:7px;margin-top:10px}
+.verow span{font-size:11px;color:var(--am)}
+/* LOCAL PAGE */
+.dropzone{margin:12px 14px;border-radius:var(--r2);border:1.5px dashed var(--b2);background:var(--card);padding:22px 20px;text-align:center;cursor:pointer;transition:all .15s;position:relative}
+.dropzone.dov{border-color:var(--pu);background:rgba(124,58,237,.08)}
+.dropzone i{font-size:36px;color:var(--mu);display:block;margin-bottom:8px}
+.dropzone p{font-size:13px;color:var(--mu);line-height:1.6}
+.dropzone b{color:var(--pu)}
+.dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.lsrch{padding:8px 14px 4px;position:relative}
+.lsinp{width:100%;padding:10px 40px 10px 14px;border-radius:var(--r);background:var(--card);border:.5px solid var(--b2);color:var(--tx);font-size:13px;font-family:'Vazirmatn',sans-serif;outline:none;transition:border-color .15s}
+.lsinp:focus{border-color:rgba(167,139,250,.4)}.lsinp::placeholder{color:var(--mu)}
+.lsico{position:absolute;left:26px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:16px;pointer-events:none}
+.ltabs{display:flex;gap:0;margin:4px 14px 0;border-radius:var(--r);overflow:hidden;border:.5px solid var(--b2)}
+.ltab{flex:1;padding:8px;background:var(--bg3);color:var(--mu);border:none;cursor:pointer;font-family:'Vazirmatn',sans-serif;font-size:12px;font-weight:500;transition:all .13s}
+.ltab.on{background:var(--pu2);color:#fff}
+.lhdr{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 6px}
+.lhlbl{font-size:10px;font-weight:600;color:var(--mu);letter-spacing:1.1px;text-transform:uppercase}
+.lhtool{background:none;border:none;cursor:pointer;color:var(--mu);font-size:12px;font-family:'Vazirmatn',sans-serif;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;transition:background .12s}
+.lhtool:hover{background:var(--bg3);color:var(--tx)}
+.ltc{margin:0 14px 7px;border-radius:var(--r);background:var(--card);border:.5px solid var(--b1);padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:border-color .12s}
+.ltc:hover{border-color:var(--b2)}.ltc.pl{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.03)}
+.lcov{width:44px;height:44px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg3);overflow:hidden;position:relative}
+.lcov img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.linf{flex:1;min-width:0}
+.lt2{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.la2{font-size:11px;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ldur{font-size:10px;color:var(--mu);flex-shrink:0;margin-left:4px}
+.lpbtn{width:30px;height:30px;border-radius:50%;background:none;border:.5px solid var(--b2);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:13px;flex-shrink:0;transition:all .12s}
+.lpbtn:hover{background:var(--pu2);border-color:transparent;color:#fff}
+.lpbtn.on{background:var(--gr2);border-color:var(--gr);color:var(--gr)}
+.cachecard{margin:0 14px 8px;border-radius:var(--r);background:var(--card);border:.5px solid rgba(52,211,153,.2);padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.empty{text-align:center;padding:36px 20px;color:var(--mu)}
+.empty i{font-size:42px;display:block;margin-bottom:10px;opacity:.25}
+.empty p{font-size:13px;line-height:1.6}
+/* WALLET */
+.whero{margin:12px 14px;border-radius:var(--r2);background:linear-gradient(135deg,var(--pu3),#1a0a3d);border:.5px solid rgba(124,58,237,.4);padding:20px;position:relative;overflow:hidden}
+.whero::after{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(124,58,237,.2),transparent 70%);pointer-events:none}
+.wlbl{font-size:10px;color:var(--mu);letter-spacing:.5px}
+.wamt{font-size:36px;font-weight:700;margin:5px 0 2px;line-height:1}
+.wsub{font-size:11px;color:var(--mu)}
+.wbtns{display:flex;gap:9px;margin-top:14px}
+.wbtn{flex:1;padding:9px;border-radius:10px;border:.5px solid rgba(167,139,250,.35);background:rgba(124,58,237,.13);color:var(--pu);font-size:13px;cursor:pointer;font-family:'Vazirmatn',sans-serif;transition:background .12s}
+.wbtn:hover{background:rgba(124,58,237,.22)}.wbtn.sol{background:var(--pu2);color:#fff;border-color:transparent}
+.txlist{margin:0 14px;background:var(--card);border:.5px solid var(--b1);border-radius:var(--r2);overflow:hidden}
+.txi{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:.5px solid var(--b1)}
+.txi:last-child{border-bottom:none}
+.txic{width:35px;height:35px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.txic.e{background:rgba(251,191,36,.12);color:var(--am)}.txic.b{background:rgba(52,211,153,.12);color:var(--gr)}.txic.sp{background:rgba(124,58,237,.12);color:var(--pu)}
+.txd{font-size:10px;color:var(--mu);margin-top:1px}
+.txa{font-size:13px;font-weight:600;flex-shrink:0}.pos{color:var(--gr)}.neg{color:var(--re)}
+/* MISSIONS */
+.mcard{margin:0 14px 9px;border-radius:var(--r2);background:var(--card);border:.5px solid var(--b1);padding:12px 13px;display:flex;align-items:center;gap:11px;transition:opacity .3s}
+.mcard.done{opacity:.4}
+.mico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(124,58,237,.13);color:var(--pu)}
+.mico.a{background:rgba(251,191,36,.12);color:var(--am)}.mico.g{background:rgba(52,211,153,.12);color:var(--gr)}.mico.p{background:rgba(244,114,182,.12);color:var(--pk)}
+.mbod{flex:1;min-width:0}
+.mt3{font-size:13px;font-weight:500}.ms2{font-size:11px;color:var(--mu);margin-top:2px}
+.prog{height:4px;background:var(--bg3);border-radius:2px;margin-top:7px;overflow:hidden}
+.pf{height:100%;border-radius:2px;transition:width .4s}
+.mrew{font-size:13px;font-weight:600;color:var(--am);flex-shrink:0}
+/* PROFILE */
+.phero{padding:22px 16px 14px;text-align:center}
+.pava{width:76px;height:76px;border-radius:50%;margin:0 auto 11px;display:flex;align-items:center;justify-content:center;font-size:30px;border:2px solid rgba(167,139,250,.35);background:radial-gradient(circle,rgba(124,58,237,.3),rgba(76,29,149,.5))}
+.pname{font-size:20px;font-weight:700}.phdl{font-size:13px;color:var(--mu);margin-top:3px}
+.plvl{display:inline-flex;align-items:center;gap:5px;margin-top:9px;background:rgba(124,58,237,.12);border:.5px solid rgba(167,139,250,.28);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--pu)}
+.xpsec{padding:0 16px 14px}
+.xprow{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-bottom:5px}
+.xpbar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.xpfill{height:100%;background:var(--pu);border-radius:3px;transition:width .5s}
+.brow{display:flex;gap:8px;padding:4px 16px 14px;overflow-x:auto;scrollbar-width:none}
+.brow::-webkit-scrollbar{display:none}
+.bcard{background:var(--card);border:.5px solid var(--b1);border-radius:10px;padding:11px 10px;text-align:center;flex-shrink:0;min-width:68px}
+.bcard.earn{border-color:rgba(167,139,250,.28)}.bcard.lock{opacity:.3}
+.bcard i{font-size:22px;color:var(--pu)}.bname{font-size:10px;color:var(--mu);margin-top:4px}
+/* QUICK MENU */
+.qmitem{display:flex;align-items:center;gap:11px;padding:13px 14px;border-bottom:.5px solid var(--b1);cursor:pointer;background:var(--card);transition:background .1s}
+.qmitem:hover{background:var(--card2)}.qmitem:last-child{border-bottom:none}
+.qmico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* DISCOVER */
+.srchwrap{padding:10px 14px 6px;position:relative}
+.srchinp{width:100%;padding:10px 40px 10px 14px;border-radius:var(--r);background:var(--card);border:.5px solid var(--b2);color:var(--tx);font-size:13px;font-family:'Vazirmatn',sans-serif;outline:none;transition:border-color .15s}
+.srchinp:focus{border-color:rgba(167,139,250,.4)}.srchinp::placeholder{color:var(--mu)}
+.srchico{position:absolute;left:26px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:16px;pointer-events:none}
+.srchclear{position:absolute;left:26px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:16px;cursor:pointer;background:none;border:none;display:none}
+.srid{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:.5px solid var(--b1);cursor:pointer;transition:background .1s}
+.srid:hover{background:var(--card)}.srid:last-child{border-bottom:none}
+.srbdg{font-size:10px;padding:2px 7px;border-radius:8px;flex-shrink:0}
+.srbdg.t{background:rgba(167,139,250,.12);color:var(--pu)}.srbdg.a{background:rgba(52,211,153,.12);color:var(--gr)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:4px 14px 12px}
+.tcard{border-radius:var(--r2);border:.5px solid var(--b1);padding:13px;cursor:pointer;transition:border-color .12s,transform .1s;position:relative;overflow:hidden}
+.tcard:hover{border-color:var(--b2)}.tcard:active{transform:scale(.97)}
+.trank{font-size:34px;font-weight:900;opacity:.07;position:absolute;top:2px;right:8px;line-height:1}
+.temoji{font-size:24px;margin-bottom:7px}
+.ttitle{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tartist{font-size:11px;color:var(--mu);margin-top:2px}
+.tgrowth{font-size:10px;color:var(--gr);margin-top:6px;display:flex;align-items:center;gap:3px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 14px 14px}
+.gcard{border-radius:var(--r);padding:12px 8px;text-align:center;cursor:pointer;border:.5px solid var(--b1);transition:all .13s}
+.gcard:hover{border-color:var(--b2);transform:scale(.98)}
+.gcard i{font-size:22px;display:block;margin-bottom:5px}
+.gname{font-size:12px;font-weight:500}.gcnt{font-size:10px;color:var(--mu);margin-top:2px}
+.achips{display:flex;gap:12px;padding:4px 14px 12px;overflow-x:auto;scrollbar-width:none}
+.achips::-webkit-scrollbar{display:none}
+.achip{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex-shrink:0}
+.achipava{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:1.5px solid var(--b2);transition:border-color .13s}
+.achipava.f{border-color:var(--pu)}
+.achipname{font-size:11px;color:var(--mu);transition:color .13s}.achipname.f{color:var(--pu)}
+/* ARTIST PROFILE */
+.apcover{height:160px;position:relative;overflow:hidden}
+.apcoverbg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:80px;opacity:.12}
+.aprow{padding:14px 14px 10px;display:flex;align-items:flex-start;gap:12px}
+.apava{width:68px;height:68px;border-radius:50%;border:2.5px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;margin-top:-34px}
+.apmeta{flex:1}
+.apname{font-size:18px;font-weight:700}
+.aphdl{font-size:12px;color:var(--mu);margin-top:2px}
+.apvtag{display:inline-flex;align-items:center;gap:4px;background:rgba(52,211,153,.1);border:.5px solid rgba(52,211,153,.25);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--gr);margin-top:6px}
+.apstats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:4px 14px 14px;background:var(--card);border:.5px solid var(--b1);border-radius:var(--r2);overflow:hidden}
+.apstat{padding:12px 8px;text-align:center;border-left:.5px solid var(--b1)}
+.apstat:last-child{border-left:none}
+.apstatv{font-size:18px;font-weight:700;color:var(--pu)}
+.apstatl{font-size:10px;color:var(--mu);margin-top:2px}
+.apfbtn{margin:0 14px 14px;padding:12px;border-radius:var(--r2);width:calc(100% - 28px);border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:'Vazirmatn',sans-serif;transition:all .15s}
+.apfbtn.f{background:var(--pu2);color:#fff}.apfbtn.uf{background:var(--bg3);color:var(--mu);border:.5px solid var(--b2)}
+.aplinkrow{display:flex;gap:9px;padding:4px 14px 14px;overflow-x:auto;scrollbar-width:none}
+.aplinkrow::-webkit-scrollbar{display:none}
+.aplinkchip{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:20px;border:.5px solid var(--b2);background:var(--card);font-size:12px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:border-color .12s}
+.aplinkchip:hover{border-color:var(--b2)}
+/* PLAYLIST */
+.plcard{margin:0 14px 10px;border-radius:var(--r2);background:var(--card);border:.5px solid var(--b1);overflow:hidden;cursor:pointer;transition:border-color .12s}
+.plcard:hover{border-color:var(--b2)}
+.pltop{height:100px;position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.plcell{display:flex;align-items:center;justify-content:center;font-size:22px}
+.ploverlay{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.plplay{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.plbody{padding:11px 13px}
+.plname{font-size:14px;font-weight:500}.plmeta{font-size:11px;color:var(--mu);margin-top:3px}
+.pltk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:.5px solid var(--b1);cursor:pointer;transition:background .1s}
+.pltk:hover{background:var(--bg3)}.pltk:last-child{border-bottom:none}
+.plnum{width:20px;text-align:center;font-size:12px;color:var(--mu);flex-shrink:0}
+/* NOTIFICATIONS */
+.nitem{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border-bottom:.5px solid var(--b1);cursor:pointer;transition:background .1s;position:relative}
+.nitem:hover{background:rgba(255,255,255,.02)}.nitem.unr{background:rgba(167,139,250,.04)}
+.nudot{position:absolute;top:16px;left:14px;width:7px;height:7px;background:var(--pu);border-radius:50%}
+.nico{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nbody{flex:1;min-width:0}
+.ntitle{font-size:13px;font-weight:500;line-height:1.4}
+.nsub{font-size:11px;color:var(--mu);margin-top:3px}
+.ntime{font-size:10px;color:var(--mu);margin-top:4px}
+.nact{padding:4px 12px;border-radius:8px;border:none;font-size:11px;cursor:pointer;font-family:'Vazirmatn',sans-serif;margin-top:6px;display:inline-block;background:rgba(167,139,250,.13);color:var(--pu)}
+/* SETTINGS */
+.stitem{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);border-bottom:.5px solid var(--b1);cursor:pointer;transition:background .1s}
+.stitem:hover{background:var(--card2)}.stitem:last-child{border-bottom:none}
+.stico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.stlbl{flex:1}
+.sttitle{font-size:13px;font-weight:500}.stsub{font-size:11px;color:var(--mu);margin-top:2px}
+/* LEADERBOARD */
+.lbpodium{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:20px 14px 16px}
+.lbpod{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:100px}
+.lbpava{border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--b2)}
+.lbpod.f .lbpava{width:64px;height:64px;border-color:var(--am)}
+.lbpod.s .lbpava{width:52px;height:52px;border-color:var(--mu2)}
+.lbpod.t .lbpava{width:48px;height:48px;border-color:rgba(205,127,50,.6)}
+.lbpname{font-size:11px;font-weight:500;text-align:center}
+.lbpcoin{font-size:11px;color:var(--am)}
+.lbpbar{width:100%;border-radius:6px 6px 0 0}
+.lbpod.f .lbpbar{height:60px;background:rgba(251,191,36,.2)}
+.lbpod.s .lbpbar{height:44px;background:rgba(144,144,184,.15)}
+.lbpod.t .lbpbar{height:34px;background:rgba(205,127,50,.12)}
+.lbitem{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:.5px solid var(--b1);transition:background .1s}
+.lbitem:hover{background:rgba(255,255,255,.02)}.lbitem.me{background:rgba(167,139,250,.06)}
+.lbrank{width:28px;text-align:center;font-size:14px;font-weight:700;flex-shrink:0}
+.lbava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--bg3)}
+.lbinf{flex:1}.lbname{font-size:13px;font-weight:500}.lblvl{font-size:10px;color:var(--mu);margin-top:2px}
+.lbcoin{font-size:13px;font-weight:600;color:var(--am);flex-shrink:0}
+.lbtabs{display:flex;gap:0;margin:6px 14px;border-radius:var(--r);overflow:hidden;border:.5px solid var(--b2)}
+.lbtab{flex:1;padding:8px;background:var(--bg3);color:var(--mu);border:none;cursor:pointer;font-family:'Vazirmatn',sans-serif;font-size:12px;font-weight:500;transition:all .13s}
+.lbtab.on{background:var(--pu2);color:#fff}
+/* QUEUE */
+.qnow{margin:12px 14px;border-radius:var(--r2);background:linear-gradient(135deg,var(--pu3),#0a0a1f);border:.5px solid rgba(167,139,250,.3);padding:16px;display:flex;align-items:center;gap:12px}
+.qncov{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.qnlbl{font-size:10px;color:var(--pu);letter-spacing:.5px;margin-bottom:3px}
+.qntitle{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qnartist{font-size:12px;color:var(--mu)}
+.qitem{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:.5px solid var(--b1);cursor:pointer;transition:background .1s}
+.qitem:hover{background:rgba(255,255,255,.02)}
+/* MINI PLAYER */
+.mini{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:40;background:var(--bg2);border-top:.5px solid var(--b2);transition:transform .3s}
+.mini.hide{transform:translateX(-50%) translateY(100%)}
+.mprog{height:3px;background:var(--bg3);cursor:pointer}
+.mpfill{height:100%;background:var(--pu);width:0%;transition:width .3s}
+.mpfill.loc{background:var(--am)}
+.mbody{display:flex;align-items:center;gap:10px;padding:9px 14px 6px}
+.mcov{width:40px;height:40px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:19px;overflow:hidden;background:var(--bg3);position:relative}
+.mcov img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.minf{flex:1;min-width:0}
+.mt4{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ma4{font-size:11px;color:var(--mu);margin-top:1px}
+.mbdg{font-size:9px;padding:1px 7px;border-radius:6px;margin-top:2px;display:inline-block}
+.mbdg.online{background:rgba(167,139,250,.14);color:var(--pu)}.mbdg.local{background:rgba(251,191,36,.14);color:var(--am)}.mbdg.cached{background:rgba(52,211,153,.14);color:var(--gr)}
+.mctrl{display:flex;align-items:center;gap:6px}
+.mcbtn{background:none;border:none;cursor:pointer;color:var(--mu);font-size:22px;padding:2px;transition:color .1s}
+.mcbtn:hover{color:var(--tx)}
+.mplay{width:34px;height:34px;background:var(--pu2);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;transition:background .12s}
+.mplay.loc{background:#78350f}
+.mextra{display:flex;align-items:center;gap:4px;padding:0 12px 10px}
+.mxbtn{background:none;border:none;cursor:pointer;color:var(--mu);font-size:12px;font-family:'Vazirmatn',sans-serif;padding:4px 8px;border-radius:7px;display:flex;align-items:center;gap:4px;transition:all .12s}
+.mxbtn:hover{background:var(--bg3);color:var(--tx)}.mxbtn.on{color:var(--pu)}
+.mxbtn i{font-size:13px}
+/* OVERLAY */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:50;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:all}
+.sheet{width:100%;max-width:430px;background:var(--bg2);border-radius:20px 20px 0 0;border-top:.5px solid var(--b2);padding:20px 20px 44px;transform:translateY(40px);transition:transform .25s ease}
+.ov.on .sheet{transform:translateY(0)}
+.shh{width:38px;height:4px;background:var(--b2);border-radius:2px;margin:0 auto 16px}
+.sht{font-size:16px;font-weight:600;margin-bottom:14px}
+.shf{margin-bottom:13px}
+.shl{font-size:11px;color:var(--mu);margin-bottom:6px}
+.shi{width:100%;padding:11px 13px;border-radius:var(--r);border:.5px solid var(--b2);background:var(--bg3);color:var(--tx);font-size:14px;font-family:'Vazirmatn',sans-serif;outline:none;transition:border-color .13s}
+.shi:focus{border-color:rgba(167,139,250,.4)}
+.shbtn{width:100%;padding:13px;border-radius:var(--r2);border:none;background:var(--pu2);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'Vazirmatn',sans-serif}
+.shbtn.g{background:var(--gr2);color:var(--gr)}
+/* CONFIRM */
+.cf{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:60;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.cf.on{opacity:1;pointer-events:all}
+.cfbox{background:var(--bg2);border-radius:var(--r2);border:.5px solid var(--b2);padding:24px;max-width:300px;width:calc(100% - 40px);text-align:center}
+.cft{font-size:15px;font-weight:600;margin-bottom:8px}.cfm{font-size:13px;color:var(--mu);line-height:1.6;margin-bottom:18px}
+.cfbtns{display:flex;gap:10px}
+.cfbtn{flex:1;padding:11px;border-radius:var(--r);border:none;font-size:13px;cursor:pointer;font-family:'Vazirmatn',sans-serif;font-weight:500}
+.cfbtn.no{background:var(--bg3);color:var(--mu)}.cfbtn.ok{background:var(--pu2);color:#fff}.cfbtn.red{background:rgba(248,113,113,.15);color:var(--re)}
+/* TOAST */
+.twrap{position:fixed;top:60px;left:0;right:0;display:flex;justify-content:center;z-index:100;pointer-events:none}
+.toast{background:var(--card2);border:.5px solid rgba(167,139,250,.3);border-radius:20px;padding:7px 18px;font-size:12px;color:var(--pu);max-width:90%;animation:tIn .2s ease,tOut .2s ease 1.7s forwards}
+@keyframes tIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tOut{to{opacity:0}}
+</style>
+</head>
+<body>
+<!-- ══ AUTH PAGE ══ -->
+<div id="auth-page" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:200;overflow-y:auto">
+  <div style="max-width:400px;margin:0 auto;padding:40px 20px">
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="font-size:48px;font-weight:900;letter-spacing:-3px">vi<span style="color:var(--pu)">be</span></div>
+      <div style="font-size:13px;color:var(--mu);margin-top:6px">گوش بده — Earn کن — رشد کن</div>
+    </div>
+    <!-- Tabs -->
+    <div style="display:flex;background:var(--card);border-radius:var(--r);padding:4px;margin-bottom:24px;border:.5px solid var(--b1)">
+      <button id="tab-login" onclick="switchAuthTab('login')" style="flex:1;padding:9px;border-radius:8px;border:none;background:var(--pu2);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'Vazirmatn',sans-serif;transition:all .15s">ورود</button>
+      <button id="tab-reg" onclick="switchAuthTab('register')" style="flex:1;padding:9px;border-radius:8px;border:none;background:transparent;color:var(--mu);font-size:13px;font-weight:500;cursor:pointer;font-family:'Vazirmatn',sans-serif;transition:all .15s">ثبت‌نام</button>
+    </div>
+    <!-- Login form -->
+    <div id="form-login">
+      <div style="margin-bottom:14px">
+        <div style="font-size:11px;color:var(--mu);margin-bottom:6px">ایمیل</div>
+        <input id="li-email" type="email" dir="ltr" placeholder="email@example.com" style="width:100%;padding:12px 14px;border-radius:var(--r);border:.5px solid var(--b2);background:var(--bg3);color:var(--tx);font-size:14px;outline:none;font-family:'Vazirmatn',sans-serif">
+      </div>
+      <div style="margin-bottom:20px">
+        <div style="font-size:11px;color:var(--mu);margin-bottom:6px">رمز عبور</div>
+        <input id="li-pass" type="password" dir="ltr" placeholder="••••••••" style="width:100%;padding:12px 14px;border-radius:var(--r);border:.5px solid var(--b2);background:var(--bg3);color:var(--tx);font-size:14px;outline:none;font-family:'Vazirmatn',sans-serif">
+      </div>
+      <button onclick="doLogin()" id="li-btn" style="width:100%;padding:13px;border-radius:var(--r2);border:none;background:var(--pu2);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:'Vazirmatn',sans-serif">ورود</button>
+      <div id="li-err" style="color:var(--re);font-size:12px;text-align:center;margin-top:10px;display:none"></div>
+    </div>
+    <!-- Register form -->
+    <div id="form-reg" style="display:none">
+      <div style="margin-bottom:14px">
+        <div style="font-size:11px;color:var(--mu);margin-bottom:6px">نام کاربری</div>
+        <input id="rg-user" type="text" dir="ltr" placeholder="username" style="width:100%;padding:12px 14px;border-radius:var(--r);border:.5px solid var(--b2);background:var(--bg3);color:var(--tx);font-size:14px;outline:none;font-family:'Vazirmatn',sans-serif">
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:11px;color:var(--mu);margin-bottom:6px">ایمیل</div>
+        <input id="rg-email" type="email" dir="ltr" placeholder="email@example.com" style="width:100%;padding:12px 14px;border-radius:var(--r);border:.5px solid var(--b2);background:var(--bg3);color:var(--tx);font-size:14px;outline:none;font-family:'Vazirmatn',sans-serif">
+      </div>
+      <div style="margin-bottom:20px">
+        <div style="font-size:11px;color:var(--mu);margin-bottom:6px">رمز عبور</div>
+        <input id="rg-pass" type="password" dir="ltr" placeholder="حداقل ۸ کاراکتر" style="width:100%;padding:12px 14px;border-radius:var(--r);border:.5px solid var(--b2);background:var(--bg3);color:var(--tx);font-size:14px;outline:none;font-family:'Vazirmatn',sans-serif">
+      </div>
+      <button onclick="doRegister()" id="rg-btn" style="width:100%;padding:13px;border-radius:var(--r2);border:none;background:var(--gr2);color:var(--gr);font-size:15px;font-weight:600;cursor:pointer;font-family:'Vazirmatn',sans-serif">ثبت‌نام</button>
+      <div id="rg-err" style="color:var(--re);font-size:12px;text-align:center;margin-top:10px;display:none"></div>
+    </div>
+    <!-- Skip (بدون حساب) -->
+    <div style="text-align:center;margin-top:20px">
+      <button onclick="skipAuth()" style="background:none;border:none;cursor:pointer;color:var(--mu);font-size:13px;font-family:'Vazirmatn',sans-serif;text-decoration:underline">بدون حساب ادامه بده (Local فقط)</button>
+    </div>
+    <!-- API status -->
+    <div id="auth-api-status" style="text-align:center;margin-top:16px;font-size:11px;color:var(--mu)"></div>
+  </div>
+</div>
+
+<div class="app">
+  <div class="offbar" id="offbar"><div class="sdot off"></div><span>آفلاین — فقط Local و Cached در دسترسن</span></div>
+  <div class="hdr">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="logo">vi<em>be</em></div>
+      <div id="sdot" class="sdot on" title="آنلاین"></div>
+    </div>
+    <div class="hdr-r">
+      <div class="pill xp"><i class="ti ti-bolt" style="font-size:12px"></i><span id="hxp">0</span></div>
+      <div class="pill co"><i class="ti ti-coin" style="font-size:12px"></i><span id="hco">0</span></div>
+      <button class="hbtn" onclick="navPage('notifs')"><i class="ti ti-bell"></i><div class="ndot" id="notif-ndot" style="display:none"></div></button>
+    </div>
+  </div>
+  <div class="content">
+    <!-- ═══ FEED ═══ -->
+    <div class="page on" id="pg-feed">
+      <div class="chips">
+        <div class="chip on" onclick="chip(this)">همه</div>
+        <div class="chip" onclick="chip(this)">😤 گرم</div>
+        <div class="chip" onclick="chip(this)">😌 آروم</div>
+        <div class="chip" onclick="chip(this)">⚡ انرژی</div>
+        <div class="chip" onclick="chip(this)">🌙 شب</div>
+        <div class="chip" onclick="chip(this)">🚗 درایو</div>
+      </div>
+      <div class="afbar"><div class="afdot"></div><span>Anti-Fraud فعاله — Reward واقعی میگیری</span></div>
+      <div id="feed-list"></div>
+      <div id="feed-offline" style="display:none;text-align:center;padding:36px 20px;color:var(--mu)">
+        <i class="ti ti-wifi-off" style="font-size:44px;display:block;margin-bottom:12px;opacity:.25"></i>
+        <p style="font-size:13px;line-height:1.8">آفلاینی<br>برو <b style="color:var(--am)">Local</b> موزیک گوش بده یا از <b style="color:var(--gr)">Cached</b> استفاده کن</p>
+        <button onclick="navPage('local')" style="margin-top:14px;padding:9px 20px;border-radius:var(--r2);background:var(--pu2);border:none;color:#fff;font-size:13px;cursor:pointer;font-family:'Vazirmatn',sans-serif">رفتن به Local Music</button>
+      </div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ VIDEO ═══ -->
+    <div class="page" id="pg-video">
+      <div style="padding:12px 14px 6px;display:flex;align-items:center;justify-content:space-between">
+        <div><div style="font-size:18px;font-weight:700">🎬 موزیک ویدیو</div><div style="font-size:11px;color:var(--mu);margin-top:3px">ویدیو ببین — Coin بیشتر بگیر</div></div>
+        <div class="pill" style="background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.2);color:var(--re)"><i class="ti ti-brand-youtube" style="font-size:12px"></i><span id="vcount">0 ویدیو</span></div>
+      </div>
+      <div class="afbar" style="background:rgba(248,113,113,.06);border-color:rgba(248,113,113,.18)"><div class="afdot" style="background:var(--re)"></div><span style="color:var(--re)">تماشای کامل + صدا روشن = Reward</span></div>
+      <div id="video-list"></div>
+      <div id="video-offline" style="display:none;text-align:center;padding:36px 20px;color:var(--mu)">
+        <i class="ti ti-wifi-off" style="font-size:44px;display:block;margin-bottom:12px;opacity:.25"></i>
+        <p style="font-size:13px">آفلاینی — برای تماشای ویدیو اینترنت لازمه</p>
+      </div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ LOCAL ═══ -->
+    <div class="page" id="pg-local">
+      <div class="dropzone" id="dz" onclick="document.getElementById('finp').click()">
+        <i class="ti ti-music-plus"></i>
+        <p>فایل موزیک بکش اینجا یا کلیک کن<br><b>MP3, WAV, FLAC, OGG, M4A</b></p>
+        <input type="file" id="finp" accept="audio/*" multiple onchange="handleFiles(this.files)">
+      </div>
+      <div class="lsrch"><input class="lsinp" id="lsinp" type="text" placeholder="جستجو در کتابخانه..." oninput="filterLib(this.value)"><i class="ti ti-search lsico"></i></div>
+      <div class="ltabs"><button class="ltab on" id="tab-local" onclick="switchTab('local')"><i class="ti ti-music" style="vertical-align:-2px;font-size:14px"></i> Local (<span id="lcount">۰</span>)</button><button class="ltab" id="tab-cached" onclick="switchTab('cached')"><i class="ti ti-cloud-download" style="vertical-align:-2px;font-size:14px"></i> Cached (<span id="ccount">۰</span>)</button></div>
+      <div id="tab-local-content">
+        <div class="lhdr"><div class="lhlbl" id="lib-count">۰ ترک</div><div style="display:flex;gap:8px"><button class="lhtool" onclick="shufflePlay()"><i class="ti ti-arrows-shuffle"></i>Shuffle</button><button class="lhtool" onclick="playAll()"><i class="ti ti-player-play"></i>پلی همه</button></div></div>
+        <div id="local-list"><div class="empty"><i class="ti ti-music"></i><p>هنوز موزیکی اضافه نکردی<br>فایل بکش اینجا یا کلیک کن</p></div></div>
+      </div>
+      <div id="tab-cached-content" style="display:none">
+        <div class="lhdr"><div class="lhlbl">ذخیره شده برای آفلاین</div><div style="display:flex;gap:8px"><button class="lhtool" onclick="clearCache()"><i class="ti ti-trash"></i>پاک کردن</button></div></div>
+        <div id="cached-list"><div class="empty"><i class="ti ti-cloud-download"></i><p>هنوز ترکی ذخیره نکردی<br>از فید دکمه ⬇ بزن</p></div></div>
+      </div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ DISCOVER ═══ -->
+    <div class="page" id="pg-discover">
+      <div class="srchwrap">
+        <input class="srchinp" id="srch-inp" type="text" placeholder="جستجو: ترک، آرتیست، ژانر..." oninput="onSearch(this.value)" onblur="setTimeout(()=>hideSearch(),200)">
+        <i class="ti ti-search srchico" id="srch-main-ico"></i>
+        <button class="srchclear" id="srch-clear" onclick="clearSearch()"><i class="ti ti-x"></i></button>
+      </div>
+      <div id="srch-results" style="display:none"><div id="srch-list" style="background:var(--card);border:.5px solid var(--b1);border-radius:var(--r2);margin:4px 14px;overflow:hidden"></div><div class="bsp"></div></div>
+      <div id="disc-default">
+        <div class="sec">آرتیست‌های داغ</div>
+        <div class="achips">
+          <div class="achip" onclick="openArtistPage('hichkas')"><div class="achipava" style="background:#1a0a3d">🎤</div><span class="achipname">Hichkas</span></div>
+          <div class="achip" onclick="openArtistPage('sijal')"><div class="achipava" style="background:#2d1a0a">🔥</div><span class="achipname">Sijal</span></div>
+          <div class="achip" onclick="openArtistPage('leito')"><div class="achipava" style="background:#0a2d1a">🌿</div><span class="achipname">Leito</span></div>
+          <div class="achip" onclick="openArtistPage('tataloo')"><div class="achipava" style="background:#0a1a2d">🌊</div><span class="achipname">Tataloo</span></div>
+          <div class="achip" onclick="toast('به زودی')"><div class="achipava" style="background:#2d0a1a">⚡</div><span class="achipname">Diss Track</span></div>
+        </div>
+        <div class="sec">ترندهای این هفته</div>
+        <div class="tgrid">
+          <div class="tcard" style="background:#110a1f" onclick="playOnline(0)"><div class="trank">1</div><div class="temoji">🎵</div><div class="ttitle">نه بدون تو</div><div class="tartist">Hichkas</div><div class="tgrowth"><i class="ti ti-trending-up" style="font-size:11px"></i>+240٪</div></div>
+          <div class="tcard" style="background:#0a1f11" onclick="playOnline(1)"><div class="trank">2</div><div class="temoji">🌿</div><div class="ttitle">ساعت صفر</div><div class="tartist">Leito</div><div class="tgrowth"><i class="ti ti-trending-up" style="font-size:11px"></i>+180٪</div></div>
+          <div class="tcard" style="background:#1f130a" onclick="playOnline(2)"><div class="trank">3</div><div class="temoji">🔶</div><div class="ttitle">آتشفشان</div><div class="tartist">Sijal</div><div class="tgrowth"><i class="ti ti-trending-up" style="font-size:11px"></i>+95٪</div></div>
+          <div class="tcard" style="background:#0a111f" onclick="playOnline(3)"><div class="trank">4</div><div class="temoji">🌊</div><div class="ttitle">دریا</div><div class="tartist">Tataloo</div><div class="tgrowth"><i class="ti ti-trending-up" style="font-size:11px"></i>+62٪</div></div>
+        </div>
+        <div class="sec">ژانرها</div>
+        <div class="ggrid">
+          <div class="gcard" style="background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.2)" onclick="chip(document.querySelector('.chips .chip'),null);navPage('feed')"><i class="ti ti-microphone-2" style="color:var(--pu)"></i><div class="gname" style="color:var(--pu)">Rap</div><div class="gcnt">۲,۴۰۰ ترک</div></div>
+          <div class="gcard" style="background:rgba(248,113,113,.06);border-color:rgba(248,113,113,.18)" onclick="navPage('feed')"><i class="ti ti-flame" style="color:var(--re)"></i><div class="gname" style="color:var(--re)">Trap</div><div class="gcnt">۱,۸۷۰ ترک</div></div>
+          <div class="gcard" style="background:rgba(244,114,182,.06);border-color:rgba(244,114,182,.18)" onclick="navPage('feed')"><i class="ti ti-heart" style="color:var(--pk)"></i><div class="gname" style="color:var(--pk)">R&B</div><div class="gcnt">۱,۲۴۰ ترک</div></div>
+          <div class="gcard" style="background:rgba(96,165,250,.06);border-color:rgba(96,165,250,.18)" onclick="navPage('feed')"><i class="ti ti-star" style="color:var(--bl)"></i><div class="gname" style="color:var(--bl)">Pop</div><div class="gcnt">۳,۱۰۰ ترک</div></div>
+          <div class="gcard" style="background:rgba(52,211,153,.06);border-color:rgba(52,211,153,.18)" onclick="navPage('feed')"><i class="ti ti-moon" style="color:var(--gr)"></i><div class="gname" style="color:var(--gr)">Lo-Fi</div><div class="gcnt">۸۹۰ ترک</div></div>
+          <div class="gcard" style="background:rgba(251,191,36,.06);border-color:rgba(251,191,36,.18)" onclick="navPage('feed')"><i class="ti ti-activity" style="color:var(--am)"></i><div class="gname" style="color:var(--am)">Electronic</div><div class="gcnt">۶۷۰ ترک</div></div>
+        </div>
+        <div class="bsp"></div>
+      </div>
+    </div>
+    <!-- ═══ ARTIST PROFILE ═══ -->
+    <div class="page" id="pg-artist">
+      <div style="padding:10px 14px 0;display:flex;align-items:center;gap:10px">
+        <button onclick="navPage('discover')" style="background:none;border:none;cursor:pointer;color:var(--mu);font-size:20px"><i class="ti ti-arrow-right"></i></button>
+        <span style="font-size:14px;font-weight:600">پروفایل آرتیست</span>
+      </div>
+      <div class="apcover" id="apcover" style="background:linear-gradient(135deg,#1a0a3d,#000);margin-top:6px"><div class="apcoverbg" id="apemoji">🎤</div></div>
+      <div class="aprow">
+        <div class="apava" id="apava" style="background:radial-gradient(circle,#1a0a3d,#000)">🎤</div>
+        <div class="apmeta"><div class="apname" id="apname">—</div><div class="aphdl" id="aphdl">—</div><div class="apvtag"><i class="ti ti-check" style="font-size:11px"></i> تایید شده</div></div>
+      </div>
+      <div class="apstats"><div class="apstat"><div class="apstatv" id="apstr">—</div><div class="apstatl">استریم</div></div><div class="apstat"><div class="apstatv" id="apfol">—</div><div class="apstatl">فالوور</div></div><div class="apstat"><div class="apstatv" id="aptrs">—</div><div class="apstatl">ترک</div></div></div>
+      <button class="apfbtn f" id="apfbtn" onclick="toggleFollow()">+ دنبال کن</button>
+      <div class="sec">لینک‌ها</div>
+      <div class="aplinkrow" id="aplinkrow"></div>
+      <div class="sec">ترک‌ها</div>
+      <div id="aptracks"></div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ PLAYLIST ═══ -->
+    <div class="page" id="pg-playlist">
+      <div style="padding:14px 14px 8px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:18px;font-weight:700">پلی‌لیست‌ها</div>
+        <button onclick="createPlaylist()" style="background:rgba(167,139,250,.13);border:.5px solid rgba(167,139,250,.25);color:var(--pu);padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;font-family:'Vazirmatn',sans-serif"><i class="ti ti-plus" style="vertical-align:-2px"></i> جدید</button>
+      </div>
+      <div id="pl-list"></div>
+      <div id="pl-detail" style="display:none">
+        <div style="padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <button onclick="closePLDetail()" style="background:none;border:none;cursor:pointer;color:var(--mu);font-size:20px"><i class="ti ti-arrow-right"></i></button>
+          <div style="font-size:16px;font-weight:600;flex:1" id="pl-detail-name">—</div>
+          <button onclick="playPlaylist()" style="background:var(--pu2);border:none;border-radius:20px;color:#fff;padding:6px 16px;font-size:12px;cursor:pointer;font-family:'Vazirmatn',sans-serif"><i class="ti ti-player-play" style="vertical-align:-2px"></i> پلی همه</button>
+        </div>
+        <div id="pl-tracks" style="background:var(--card);border:.5px solid var(--b1);border-radius:var(--r2);margin:0 14px;overflow:hidden"></div>
+      </div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ LIKED ═══ -->
+    <div class="page" id="pg-liked">
+      <div style="padding:14px 14px 8px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:18px;font-weight:700">❤️ لایک‌شده‌ها</div>
+        <span id="liked-count" style="font-size:12px;color:var(--mu)">0 ترک</span>
+      </div>
+      <div id="liked-list"></div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ QUEUE ═══ -->
+    <div class="page" id="pg-queue">
+      <div style="padding:14px 14px 8px;display:flex;align-items:center;gap:10px">
+        <button onclick="navPage('feed')" style="background:none;border:none;cursor:pointer;color:var(--mu);font-size:20px"><i class="ti ti-arrow-right"></i></button>
+        <div style="font-size:18px;font-weight:700">📋 صف پخش</div>
+      </div>
+      <div class="qnow" id="qnow"><div class="qncov" id="qncov">🎵</div><div style="flex:1;min-width:0"><div class="qnlbl">در حال پخش</div><div class="qntitle" id="qntitle">چیزی پخش نمیشه</div><div class="qnartist" id="qnartist">—</div></div></div>
+      <div class="sec">بعدی در صف</div>
+      <div id="queue-list" style="background:var(--card);border:.5px solid var(--b1);border-radius:var(--r2);margin:0 14px;overflow:hidden"></div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ NOTIFICATIONS ═══ -->
+    <div class="page" id="pg-notifs">
+      <div style="padding:12px 14px 6px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:18px;font-weight:700">اعلان‌ها</div>
+        <button onclick="markAllRead()" style="background:none;border:none;cursor:pointer;color:var(--mu);font-size:12px;font-family:'Vazirmatn',sans-serif">همه خوانده شد</button>
+      </div>
+      <div id="notif-list" style="background:var(--card);border:.5px solid var(--b1);border-radius:var(--r2);margin:6px 14px 0;overflow:hidden"></div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ MISSIONS ═══ -->
+    <div class="page" id="pg-missions">
+      <div class="sec">ماموریت‌های امروز</div>
+      <div class="mcard" id="mc0"><div class="mico"><i class="ti ti-headphones"></i></div><div class="mbod"><div class="mt3">۵ ترک کامل گوش بده</div><div class="ms2" id="ms0">۰ از ۵</div><div class="prog"><div class="pf" id="mf0" style="width:0%;background:var(--pu)"></div></div></div><div class="mrew">+50 🪙</div></div>
+      <div class="mcard" id="mc1"><div class="mico p"><i class="ti ti-heart"></i></div><div class="mbod"><div class="mt3">۳ ترک لایک کن</div><div class="ms2" id="ms1">۰ از ۳</div><div class="prog"><div class="pf" id="mf1" style="width:0%;background:var(--pk)"></div></div></div><div class="mrew">+30 🪙</div></div>
+      <div class="mcard" id="mc2"><div class="mico g"><i class="ti ti-share"></i></div><div class="mbod"><div class="mt3">یه ترک Share کن</div><div class="ms2" id="ms2">۰ از ۱</div><div class="prog"><div class="pf" id="mf2" style="width:0%;background:var(--gr)"></div></div></div><div class="mrew">+20 🪙</div></div>
+      <div class="mcard" id="mc3"><div class="mico a"><i class="ti ti-cloud-download"></i></div><div class="mbod"><div class="mt3">یه ترک آفلاین ذخیره کن</div><div class="ms2" id="ms3">۰ از ۱</div><div class="prog"><div class="pf" id="mf3" style="width:0%;background:var(--am)"></div></div></div><div class="mrew">+25 🪙</div></div>
+      <div class="sec" style="margin-top:4px">هفتگی</div>
+      <div class="mcard"><div class="mico a"><i class="ti ti-trophy"></i></div><div class="mbod"><div class="mt3">۲۰ ساعت موزیک گوش بده</div><div class="ms2" id="ms-wk">۰ از ۲۰ ساعت</div><div class="prog"><div class="pf" id="mf-wk" style="width:0%;background:var(--am)"></div></div></div><div class="mrew" style="color:var(--am)">+500 🪙</div></div>
+      <div class="mcard"><div class="mico g"><i class="ti ti-music"></i></div><div class="mbod"><div class="mt3">۱۰ ترک Local اضافه کن</div><div class="ms2" id="ms-loc">۰ از ۱۰</div><div class="prog"><div class="pf" id="mf-loc" style="width:0%;background:var(--gr)"></div></div></div><div class="mrew" style="color:var(--gr)">+100 🪙</div></div>
+      <div class="mcard"><div class="mico p"><i class="ti ti-friends"></i></div><div class="mbod"><div class="mt3">۲ دوست دعوت کن</div><div class="ms2">کد: <b id="rcode">---</b></div><div class="prog"><div class="pf" style="width:0%;background:var(--pk)"></div></div></div><div class="mrew" style="color:var(--pk)">+300 🪙</div></div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ LEADERBOARD ═══ -->
+    <div class="page" id="pg-leaderboard">
+      <div style="padding:14px 14px 6px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:18px;font-weight:700">🏆 Leaderboard</div>
+        <div class="pill xp" style="font-size:11px">رتبه من: <b id="my-rank" style="margin-right:4px">—</b></div>
+      </div>
+      <div class="lbtabs"><button class="lbtab on" onclick="switchLB('coins',this)">بیشترین Coin</button><button class="lbtab" onclick="switchLB('listens',this)">بیشترین گوش دادن</button><button class="lbtab" onclick="switchLB('level',this)">بالاترین Level</button></div>
+      <div class="lbpodium" id="lbpodium"></div>
+      <div style="background:var(--card);border:.5px solid var(--b1);border-radius:var(--r2);margin:0 14px;overflow:hidden"><div id="lb-list"></div></div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ WALLET ═══ -->
+    <div class="page" id="pg-wallet">
+      <div class="whero"><div class="wlbl">موجودی</div><div class="wamt" id="wamt">0 🪙</div><div class="wsub" id="wsub">≈ ۰ تومان</div><div class="wbtns"><button class="wbtn sol" onclick="openOv('ov-wd')">برداشت</button><button class="wbtn" onclick="toast('🛒 به زودی')">خرج کردن</button></div></div>
+      <div class="sgrid">
+        <div class="sbox"><div class="slbl">این هفته</div><div class="sval" style="color:var(--pu)" id="w-wk">+0 🪙</div></div>
+        <div class="sbox"><div class="slbl">ساعت گوش داده</div><div class="sval" style="color:var(--gr)" id="w-hr">0h</div></div>
+        <div class="sbox"><div class="slbl">Cached ترک</div><div class="sval" style="color:var(--am)" id="w-ca">0</div></div>
+        <div class="sbox"><div class="slbl">Local Music</div><div class="sval" style="color:var(--pk)" id="w-lo">0</div></div>
+      </div>
+      <div class="sec">تراکنش‌ها</div>
+      <div class="txlist" id="txlist"><div style="padding:20px;text-align:center;color:var(--mu);font-size:13px">هنوز تراکنشی نداری</div></div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ SETTINGS ═══ -->
+    <div class="page" id="pg-settings">
+      <div style="padding:16px 14px 10px;font-size:18px;font-weight:700">⚙️ تنظیمات</div>
+      <div style="font-size:10px;font-weight:600;color:var(--mu);letter-spacing:1px;text-transform:uppercase;padding:0 14px 8px">حساب</div>
+      <div style="margin:0 14px;border-radius:var(--r2);overflow:hidden;border:.5px solid var(--b1)">
+        <div class="stitem" onclick="openOv('ov-ep')"><div class="stico" style="background:rgba(167,139,250,.12)"><i class="ti ti-user-edit" style="color:var(--pu)"></i></div><div class="stlbl"><div class="sttitle">ویرایش پروفایل</div></div><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+        <div class="stitem" onclick="copyRef()"><div class="stico" style="background:rgba(52,211,153,.12)"><i class="ti ti-link" style="color:var(--gr)"></i></div><div class="stlbl"><div class="sttitle">لینک دعوت</div><div class="stsub" id="st-ref">—</div></div><i class="ti ti-copy" style="color:var(--mu);font-size:16px"></i></div>
+      </div>
+      <div style="font-size:10px;font-weight:600;color:var(--mu);letter-spacing:1px;text-transform:uppercase;padding:14px 14px 8px">پخش موزیک</div>
+      <div style="margin:0 14px;border-radius:var(--r2);overflow:hidden;border:.5px solid var(--b1)">
+        <div class="stitem"><div class="stico" style="background:rgba(96,165,250,.12)"><i class="ti ti-wifi" style="color:var(--bl)"></i></div><div class="stlbl"><div class="sttitle">کیفیت آنلاین</div></div><select id="st-quality" style="background:var(--bg3);border:.5px solid var(--b2);color:var(--mu2);font-size:12px;border-radius:8px;padding:4px 8px;outline:none;font-family:'Vazirmatn',sans-serif" onchange="saveST('quality',this.value)"><option value="low">کم (64k)</option><option value="medium" selected>متوسط (128k)</option><option value="high">بالا (320k)</option></select></div>
+        <div class="stitem"><div class="stico" style="background:rgba(251,191,36,.12)"><i class="ti ti-repeat" style="color:var(--am)"></i></div><div class="stlbl"><div class="sttitle">پخش خودکار</div></div><label class="stgl"><input type="checkbox" id="st-autoplay" checked onchange="saveST('autoplay',this.checked)"><span class="stgl-s"></span></label></div>
+        <div class="stitem"><div class="stico" style="background:rgba(244,114,182,.12)"><i class="ti ti-arrows-shuffle" style="color:var(--pk)"></i></div><div class="stlbl"><div class="sttitle">Shuffle پیش‌فرض</div></div><label class="stgl"><input type="checkbox" id="st-shuffle" onchange="saveST('shuffle',this.checked)"><span class="stgl-s"></span></label></div>
+      </div>
+      <div style="font-size:10px;font-weight:600;color:var(--mu);letter-spacing:1px;text-transform:uppercase;padding:14px 14px 8px">اعلان‌ها</div>
+      <div style="margin:0 14px;border-radius:var(--r2);overflow:hidden;border:.5px solid var(--b1)">
+        <div class="stitem"><div class="stico" style="background:rgba(52,211,153,.12)"><i class="ti ti-coin" style="color:var(--gr)"></i></div><div class="stlbl"><div class="sttitle">اعلان Coin</div></div><label class="stgl"><input type="checkbox" id="st-nc" checked onchange="saveST('notifCoin',this.checked)"><span class="stgl-s"></span></label></div>
+        <div class="stitem"><div class="stico" style="background:rgba(124,58,237,.12)"><i class="ti ti-target" style="color:var(--pu)"></i></div><div class="stlbl"><div class="sttitle">اعلان ماموریت</div></div><label class="stgl"><input type="checkbox" id="st-nm" checked onchange="saveST('notifMission',this.checked)"><span class="stgl-s"></span></label></div>
+      </div>
+      <div style="font-size:10px;font-weight:600;color:var(--mu);letter-spacing:1px;text-transform:uppercase;padding:14px 14px 8px">داده‌ها</div>
+      <div style="margin:0 14px;border-radius:var(--r2);overflow:hidden;border:.5px solid var(--b1)">
+        <div class="stitem" onclick="clearCacheFromSettings()"><div class="stico" style="background:rgba(251,191,36,.12)"><i class="ti ti-cloud-off" style="color:var(--am)"></i></div><div class="stlbl"><div class="sttitle">پاک کردن Cache</div><div class="stsub" id="st-cache">محاسبه...</div></div><i class="ti ti-trash" style="color:var(--am);font-size:16px"></i></div>
+        <div class="stitem" onclick="openCf('پاک کردن همه داده‌ها','Coin، آمار و تراکنش‌ها پاک میشن.',doReset,'red')"><div class="stico" style="background:rgba(248,113,113,.1)"><i class="ti ti-trash" style="color:var(--re)"></i></div><div class="stlbl"><div class="sttitle" style="color:var(--re)">پاک کردن همه داده‌ها</div></div><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+        <div class="stitem" id="st-logout" onclick="openCf('خروج از حساب','از حسابت خارج میشی.',doLogout,'red')" style="display:none"><div class="stico" style="background:rgba(248,113,113,.1)"><i class="ti ti-logout" style="color:var(--re)"></i></div><div class="stlbl"><div class="sttitle" style="color:var(--re)">خروج از حساب</div></div><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+      </div>
+      <div style="padding:14px;text-align:center;font-size:11px;color:var(--mu)">Vibe v5.0 — ساخته شده با ❤️</div>
+      <div class="bsp"></div>
+    </div>
+    <!-- ═══ PROFILE ═══ -->
+    <div class="page" id="pg-profile">
+      <div class="phero"><div class="pava">🎧</div><div class="pname" id="pname">کاربر جدید</div><div class="phdl" id="phdl">@user</div><div class="plvl"><i class="ti ti-star" style="font-size:12px"></i><span id="plvl-t">Level 1</span></div></div>
+      <div class="xpsec"><div class="xprow"><span id="xp-c">XP: 0</span><span id="xp-n">بعدی: 500</span></div><div class="xpbar"><div class="xpfill" id="xpf" style="width:0%"></div></div><div class="xprow" style="margin-top:4px"><span id="xp-l">Level 1</span><span id="xp-p">0٪</span></div></div>
+      <div class="sec">بج‌ها</div>
+      <div class="brow" id="brow"></div>
+      <div class="sec">آمار</div>
+      <div class="sgrid"><div class="sbox"><div class="slbl">ترک گوش داده</div><div class="sval" style="color:var(--pu)" id="st-ls">0</div></div><div class="sbox"><div class="slbl">Coin کل</div><div class="sval" style="color:var(--am)" id="st-co">0</div></div><div class="sbox"><div class="slbl">Local</div><div class="sval" style="color:var(--gr)" id="st-lo">0</div></div><div class="sbox"><div class="slbl">لایک</div><div class="sval" style="color:var(--pk)" id="st-lk">0</div></div></div>
+      <div class="sec">منو</div>
+      <div style="margin:0 14px;border-radius:var(--r2);overflow:hidden;border:.5px solid var(--b1)">
+        <div class="qmitem" onclick="navPage('wallet')"><div class="qmico" style="background:rgba(124,58,237,.12)"><i class="ti ti-wallet" style="color:var(--pu)"></i></div><span style="flex:1;font-size:13px;font-weight:500">کیف پول</span><span id="qm-coins" style="font-size:12px;color:var(--am)">0 🪙</span><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+        <div class="qmitem" onclick="navPage('missions')"><div class="qmico" style="background:rgba(52,211,153,.1)"><i class="ti ti-target" style="color:var(--gr)"></i></div><span style="flex:1;font-size:13px;font-weight:500">ماموریت‌ها</span><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+        <div class="qmitem" onclick="navPage('liked')"><div class="qmico" style="background:rgba(244,114,182,.1)"><i class="ti ti-heart-filled" style="color:var(--pk)"></i></div><span style="flex:1;font-size:13px;font-weight:500">لایک‌شده‌ها</span><span id="qm-liked" style="font-size:12px;color:var(--mu)">0</span><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+        <div class="qmitem" onclick="navPage('playlist')"><div class="qmico" style="background:rgba(96,165,250,.1)"><i class="ti ti-playlist" style="color:var(--bl)"></i></div><span style="flex:1;font-size:13px;font-weight:500">پلی‌لیست‌ها</span><span id="qm-pl" style="font-size:12px;color:var(--mu)">0</span><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+        <div class="qmitem" onclick="navPage('notifs')"><div class="qmico" style="background:rgba(248,113,113,.1)"><i class="ti ti-bell" style="color:var(--re)"></i></div><span style="flex:1;font-size:13px;font-weight:500">اعلان‌ها</span><span id="qm-notifs" style="font-size:11px;background:var(--re);color:#fff;border-radius:10px;padding:1px 7px;display:none"></span><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+        <div class="qmitem" onclick="navPage('leaderboard')"><div class="qmico" style="background:rgba(251,191,36,.1)"><i class="ti ti-trophy" style="color:var(--am)"></i></div><span style="flex:1;font-size:13px;font-weight:500">Leaderboard</span><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+        <div class="qmitem" onclick="navPage('settings')"><div class="qmico" style="background:rgba(144,144,184,.1)"><i class="ti ti-settings" style="color:var(--mu2)"></i></div><span style="flex:1;font-size:13px;font-weight:500">تنظیمات</span><i class="ti ti-chevron-left" style="color:var(--mu);font-size:16px"></i></div>
+      </div>
+      <div style="padding:10px 14px 14px;display:flex;gap:9px">
+        <button onclick="openOv('ov-ep')" style="flex:1;padding:11px;border-radius:var(--r2);border:.5px solid var(--b2);background:var(--bg3);color:var(--mu);font-size:13px;cursor:pointer;font-family:'Vazirmatn',sans-serif"><i class="ti ti-edit" style="vertical-align:-2px"></i> ویرایش</button>
+        <button onclick="copyRef()" style="flex:1;padding:11px;border-radius:var(--r2);border:.5px solid var(--b2);background:var(--bg3);color:var(--mu);font-size:13px;cursor:pointer;font-family:'Vazirmatn',sans-serif"><i class="ti ti-link" style="vertical-align:-2px"></i> دعوت</button>
+      </div>
+      <div class="bsp"></div>
+    </div>
+  </div>
+  <!-- NAV -->
+  <div class="nav">
+    <button class="nb on" onclick="navTo('feed',this)"><i class="ti ti-headphones"></i><s>موزیک</s></button>
+    <button class="nb" onclick="navTo('video',this)"><i class="ti ti-brand-youtube"></i><s>ویدیو</s></button>
+    <button class="nb" onclick="navTo('discover',this)"><i class="ti ti-compass"></i><s>Discover</s></button>
+    <button class="nb" onclick="navTo('local',this)"><i class="ti ti-music"></i><s>Local</s><div class="nbadge" id="nbadge" style="background:var(--gr)"></div></button>
+    <button class="nb" onclick="navTo('profile',this)"><i class="ti ti-user"></i><s>من</s><div class="nbadge" id="notif-badge" style="background:var(--re)"></div></button>
+  </div>
+</div>
+
+<!-- MINI PLAYER -->
+<div class="mini hide" id="mini">
+  <div class="mprog" id="mpwrap" onclick="seekMini(event)"><div class="mpfill" id="mpfill"></div></div>
+  <div class="mbody">
+    <div class="mcov" id="mcov">🎵</div>
+    <div class="minf"><div class="mt4" id="mtitle">—</div><div class="ma4" id="msub">—</div><span class="mbdg online" id="mbdg">online</span></div>
+    <div class="mctrl">
+      <button class="mcbtn" onclick="prevTr()"><i class="ti ti-player-skip-back"></i></button>
+      <button class="mplay" id="mplaybtn" onclick="togglePlay()"><i class="ti ti-player-pause"></i></button>
+      <button class="mcbtn" onclick="nextTr()"><i class="ti ti-player-skip-forward"></i></button>
+    </div>
+  </div>
+  <div class="mextra">
+    <button class="mxbtn" id="shfl-btn" onclick="toggleShuffle(this)"><i class="ti ti-arrows-shuffle"></i>Shuffle</button>
+    <button class="mxbtn" id="rpt-btn" onclick="toggleRepeat(this)"><i class="ti ti-repeat"></i>Repeat</button>
+    <button class="mxbtn" onclick="navPage('queue')"><i class="ti ti-list"></i>Queue</button>
+    <button class="mxbtn" id="sleep-btn" onclick="openOv('ov-sleep')"><i class="ti ti-clock"></i><span id="sleep-label">Sleep</span></button>
+  </div>
+</div>
+
+<!-- VIDEO PLAYER -->
+<div class="vov" id="vov">
+  <div class="vhdr"><button class="vback" onclick="closeVideo()"><i class="ti ti-arrow-left"></i></button><div class="vtitle" id="vtitle">—</div><div class="vcbdg" id="vcbdg">+0 🪙</div></div>
+  <div class="vscreen" id="vscreen" onclick="toggleVidPlay()">
+    <video id="vid-el" style="display:none" playsinline></video>
+    <canvas id="viz-canvas"></canvas>
+    <div class="vpov hide" id="vpov"><div class="vpicobox"><i class="ti ti-player-play" style="font-size:24px"></i></div></div>
+  </div>
+  <div class="vbottom">
+    <div class="vpbar" id="vpbar" onclick="seekVid(event)"><div class="vpfill" id="vpfill"></div></div>
+    <div class="vctrl">
+      <button class="vcbtn" onclick="vidSkip(-10)"><i class="ti ti-rewind-10"></i></button>
+      <button class="vcbtn main" id="vcplaybtn" onclick="toggleVidPlay()"><i class="ti ti-player-pause"></i></button>
+      <button class="vcbtn" onclick="vidSkip(10)"><i class="ti ti-forward-10"></i></button>
+      <div class="vtime" id="vtime">0:00 / 0:00</div>
+      <div class="vqual" onclick="toast('720p')">720p</div>
+      <button class="vcbtn" id="vmute-btn" onclick="toggleVidMute()"><i class="ti ti-volume"></i></button>
+    </div>
+    <div class="verow"><i class="ti ti-coin" style="font-size:14px;color:var(--am)"></i><span id="vearn-txt">ویدیو رو کامل ببین و Coin بگیر</span></div>
+  </div>
+</div>
+
+<!-- OVERLAYS -->
+<div class="ov" id="ov-wd" onclick="closeOv('ov-wd')"><div class="sheet" onclick="event.stopPropagation()"><div class="shh"></div><div class="sht">برداشت Coin</div><div style="background:rgba(251,191,36,.07);border:.5px solid rgba(251,191,36,.18);border-radius:10px;padding:12px;margin-bottom:14px"><div style="font-size:10px;color:var(--mu)">موجودی</div><div style="font-size:26px;font-weight:700;color:var(--am);margin:4px 0" id="ov-bal">0 🪙</div><div style="font-size:11px;color:var(--mu)" id="ov-toman">≈ ۰ تومان</div></div><div class="shf"><div class="shl">مقدار (حداقل ۱۰۰)</div><input class="shi" id="wd-a" type="number" placeholder="500"></div><div class="shf"><div class="shl">شماره کارت</div><input class="shi" id="wd-c" type="text" dir="ltr" placeholder="6037-XXXX-XXXX-XXXX"></div><div style="font-size:11px;color:var(--mu);margin-bottom:14px">کارمزد ۵٪ · پرداخت تا ۲۴ ساعت</div><button class="shbtn" onclick="doWithdraw()">ثبت درخواست</button></div></div>
+<div class="ov" id="ov-ep" onclick="closeOv('ov-ep')"><div class="sheet" onclick="event.stopPropagation()"><div class="shh"></div><div class="sht">ویرایش پروفایل</div><div class="shf"><div class="shl">نام</div><input class="shi" id="ep-n" type="text"></div><div class="shf"><div class="shl">یوزرنیم</div><input class="shi" id="ep-h" type="text" dir="ltr" placeholder="@username"></div><button class="shbtn" onclick="saveProfile()">ذخیره</button></div></div>
+<div class="ov" id="ov-sleep" onclick="closeOv('ov-sleep')"><div class="sheet" onclick="event.stopPropagation()"><div class="shh"></div><div class="sht">⏰ Sleep Timer</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px"><button onclick="setSleep(15)" style="padding:11px;border-radius:var(--r);background:var(--bg3);border:.5px solid var(--b2);color:var(--tx);font-size:14px;cursor:pointer;font-family:'Vazirmatn',sans-serif">۱۵ دق</button><button onclick="setSleep(30)" style="padding:11px;border-radius:var(--r);background:var(--bg3);border:.5px solid var(--b2);color:var(--tx);font-size:14px;cursor:pointer;font-family:'Vazirmatn',sans-serif">۳۰ دق</button><button onclick="setSleep(45)" style="padding:11px;border-radius:var(--r);background:var(--bg3);border:.5px solid var(--b2);color:var(--tx);font-size:14px;cursor:pointer;font-family:'Vazirmatn',sans-serif">۴۵ دق</button><button onclick="setSleep(60)" style="padding:11px;border-radius:var(--r);background:var(--bg3);border:.5px solid var(--b2);color:var(--tx);font-size:14px;cursor:pointer;font-family:'Vazirmatn',sans-serif">۱ ساعت</button><button onclick="setSleep(90)" style="padding:11px;border-radius:var(--r);background:var(--bg3);border:.5px solid var(--b2);color:var(--tx);font-size:14px;cursor:pointer;font-family:'Vazirmatn',sans-serif">۹۰ دق</button><button onclick="setSleep(0)" style="padding:11px;border-radius:var(--r);background:rgba(248,113,113,.13);border:.5px solid rgba(248,113,113,.2);color:var(--re);font-size:14px;cursor:pointer;font-family:'Vazirmatn',sans-serif">لغو</button></div><div id="sleep-status" style="text-align:center;font-size:13px;color:var(--mu)">Timer فعال نیست</div></div></div>
+<div class="cf" id="cf" onclick="if(event.target===this)closeCf()"><div class="cfbox"><div class="cft" id="cft">مطمئنی؟</div><div class="cfm" id="cfm">این عمل قابل برگشت نیست.</div><div class="cfbtns"><button class="cfbtn no" onclick="closeCf()">انصراف</button><button class="cfbtn ok" id="cfok">تایید</button></div></div></div>
+<div class="twrap" id="twrap"></div>
+<audio id="aud" preload="auto"></audio>
+
+<script>
+'use strict';
+// ══════════════════════════════════════════════════════
+//  VIBE v5 — Single source of truth, no duplicates
+// ══════════════════════════════════════════════════════
+
+// ─── API Config ──────────────────────────────────────
+// وقتی فایل رو از localhost:8000 باز میکنی خودکار وصل میشه
+// وقتی سرور واقعی گرفتی فقط همین خط رو عوض کن:
+const API = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
+  ? 'http://127.0.0.1:8000/api'
+  : '/api';
+
+let AUTH_TOKEN = localStorage.getItem('vibe_token') || null;
+let API_AVAILABLE = false;  // آیا backend روشنه؟
+
+// ─── API Helper ──────────────────────────────────────
+async function api(method, path, body=null, isForm=false) {
+  const headers = {};
+  if (AUTH_TOKEN) headers['Authorization'] = 'Bearer ' + AUTH_TOKEN;
+  if (body && !isForm) headers['Content-Type'] = 'application/json';
+  try {
+    const res = await fetch(API + path, {
+      method,
+      headers,
+      body: isForm ? body : (body ? JSON.stringify(body) : null),
+    });
+    if (res.status === 401) { doLogout(); return null; }
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(data?.detail || 'خطای سرور');
+    return data;
+  } catch(e) {
+    if (!API_AVAILABLE) return null; // اگه backend نیست، سکوت
+    throw e;
+  }
+}
+
+// ─── Auth Actions ─────────────────────────────────────
+async function apiRegister(username, email, password) {
+  const d = await api('POST','/auth/register',{username,email,password});
+  if (d?.token) { AUTH_TOKEN=d.token; localStorage.setItem('vibe_token',d.token); }
+  return d;
+}
+async function apiLogin(email, password) {
+  const d = await api('POST','/auth/login',{email,password});
+  if (d?.token) { AUTH_TOKEN=d.token; localStorage.setItem('vibe_token',d.token); }
+  return d;
+}
+function doLogout() {
+  AUTH_TOKEN = null;
+  localStorage.removeItem('vibe_token');
+  showAuthPage();
+}
+
+// ─── Check API & Sync ─────────────────────────────────
+async function checkAPI() {
+  try {
+    const r = await fetch(API.replace('/api','') + '/health', {signal: AbortSignal.timeout(2000)});
+    API_AVAILABLE = r.ok;
+  } catch { API_AVAILABLE = false; }
+  return API_AVAILABLE;
+}
+
+async function syncFromAPI() {
+  if (!AUTH_TOKEN || !API_AVAILABLE) return;
+  // sync balance
+  const bal = await api('GET', '/wallet/balance');
+  if (bal) {
+    S.coins = bal.coins; S.xp = bal.xp; S.level = bal.level;
+    updHdr();
+  }
+  // sync tracks
+  const tracks = await api('GET', '/tracks/');
+  if (tracks?.length) {
+    tracks.forEach(t => {
+      if (!OT.find(x=>x.id===t.id)) {
+        OT.push({
+          id:t.id, title:t.title,
+          artist:t.artist_name||'آرتیست',
+          emoji:'🎵', bg:'#1a0a3d',
+          reward:10, dur:t.duration_sec||180,
+          badge:'new', blbl:'✨ جدید',
+          earn:'گوش بده Coin بگیر', et:'n',
+          hasV:!!t.has_video, vr:20,
+          audio_url: t.audio_url,
+          artistId: t.artist_id, links:[],
+        });
+      }
+    });
+    buildFeed();
+  }
+}
+
+// ─── Report listen to API ─────────────────────────────
+async function reportListenToAPI(trackId, completionPct, wasMuted, isVideo) {
+  if (!AUTH_TOKEN || !API_AVAILABLE) return null;
+  return api('POST', '/tracks/listen', {
+    track_id: trackId,
+    completion_pct: completionPct,
+    listened_sec: Math.round(completionPct * (OT.find(t=>t.id===trackId)?.dur||180)),
+    was_muted: wasMuted,
+    was_background: false,
+    is_video: isVideo,
+    device_id: localStorage.getItem('vibe_device') || 'web',
+  });
+}
+
+// ─── Constants ───────────────────────────────────────
+const SK   = 'vibe_v5';
+const LVLS = ['Newcomer','Bronze','Silver','Gold','Platinum','Diamond','Legend'];
+const WH   = [40,70,50,85,35,65,55,80,45,75,40,60,90,30,70,55,65,45,80,50,35,75,60,40,85,55,70,45,65,30,80,55,60,40,75,50];
+
+// ─── Online Tracks ────────────────────────────────────
+const OT = [
+  {id:'o0',title:'نه بدون تو',artist:'Hichkas',emoji:'🎵',bg:'#1a0a3d',reward:12,dur:222,badge:'hot',blbl:'🔥 Trending',earn:'کامل گوش بده +12 Coin',et:'n',hasV:true, vr:20,artistId:'hichkas',
+   links:[{n:'Spotify',i:'🎵',c:'#1DB954',f:'2.1M'},{n:'Instagram',i:'📷',c:'#E1306C',f:'380K'},{n:'YouTube',i:'▶️',c:'#FF0000',f:'94K'},{n:'SoundCloud',i:'☁️',c:'#FF5500',f:'47K'}]},
+  {id:'o1',title:'ساعت صفر',artist:'Behzad Leito',emoji:'🌿',bg:'#0a2d1a',reward:25,dur:251,badge:'new',blbl:'✨ Early',earn:'Early Discover — Viral بشه +25 Coin',et:'early',hasV:false,vr:0,artistId:'leito',
+   links:[{n:'Spotify',i:'🎵',c:'#1DB954',f:'980K'},{n:'Instagram',i:'📷',c:'#E1306C',f:'240K'}]},
+  {id:'o2',title:'آتشفشان',artist:'Sijal',emoji:'🔶',bg:'#2d1a0a',reward:20,dur:208,badge:'sp2',blbl:'💼 Sponsored',earn:'Sponsored — تا آخر +20 Coin',et:'n',hasV:true, vr:30,artistId:'sijal',
+   links:[{n:'Spotify',i:'🎵',c:'#1DB954',f:'1.4M'},{n:'Instagram',i:'📷',c:'#E1306C',f:'520K'},{n:'TikTok',i:'🎵',c:'#333',f:'210K'}]},
+  {id:'o3',title:'دریا',artist:'Tataloo',emoji:'🌊',bg:'#0a1a2d',reward:8,dur:302,badge:'hot',blbl:'❤️ Popular',earn:'گوش بده +8 Coin',et:'n',hasV:true, vr:15,artistId:'tataloo',
+   links:[{n:'Instagram',i:'📷',c:'#E1306C',f:'2.1M'},{n:'Telegram',i:'✈️',c:'#229ED9',f:'480K'}]},
+];
+
+const ARTISTS = {
+  hichkas:{name:'Hichkas',hdl:'@hichkas · Rap',emoji:'🎤',bg:'#1a0a3d',str:'2.4M',fol:'84.2K',trs:'34'},
+  sijal:  {name:'Sijal',  hdl:'@sijal · Trap', emoji:'🔥',bg:'#2d1a0a',str:'3.1M',fol:'120K', trs:'41'},
+  leito:  {name:'Behzad Leito',hdl:'@leito · R&B',emoji:'🌿',bg:'#0a2d1a',str:'1.8M',fol:'62K',trs:'28'},
+  tataloo:{name:'Tataloo',hdl:'@tataloo · Pop',emoji:'🌊',bg:'#0a1a2d',str:'5.2M',fol:'210K',trs:'67'},
+};
+
+// ─── State ────────────────────────────────────────────
+const DEF = {coins:0,xp:0,level:1,totalEarned:0,username:'کاربر جدید',handle:'@user',
+  txs:[],listenC:0,likeC:0,shareC:0,dlC:0,weekHours:0,completedM:[],
+  ref:'VIBE'+Math.random().toString(36).slice(2,6).toUpperCase()};
+let S = (() => { try { return {...DEF,...JSON.parse(localStorage.getItem(SK)||'{}')}; } catch { return {...DEF}; }})();
+const save = () => { try { localStorage.setItem(SK,JSON.stringify(S)); } catch {} };
+
+// ─── Persisted collections ────────────────────────────
+let LIKED = (() => { try { return JSON.parse(localStorage.getItem('vibe_liked')||'[]'); } catch { return []; }})();
+let PLAYLISTS = (() => { try { return JSON.parse(localStorage.getItem('vibe_pl')||'[]'); } catch { return []; }})();
+let FOLLOWED = new Set((() => { try { return JSON.parse(localStorage.getItem('vibe_fol')||'[]'); } catch { return []; }})());
+let NOTIFS = (() => { try { return JSON.parse(localStorage.getItem('vibe_notifs')||'null') || defaultNotifs(); } catch { return defaultNotifs(); }})();
+let SETTINGS = (() => { try { return {...{quality:'medium',autoplay:true,shuffle:false,notifCoin:true,notifMission:true},...JSON.parse(localStorage.getItem('vibe_st')||'{}')}; } catch { return {quality:'medium',autoplay:true,shuffle:false,notifCoin:true,notifMission:true}; }})();
+
+function defaultNotifs() {
+  return [
+    {id:'n1',type:'coin',   title:'🪙 +50 Coin گرفتی!',       sub:'ماموریت روزانه تموم شد',       time:Date.now()-120000, read:false,action:null},
+    {id:'n2',type:'mission',title:'🎯 ماموریت جدید!',           sub:'۵ ترک امروز گوش بده',           time:Date.now()-600000, read:false,action:'missions'},
+    {id:'n3',type:'artist', title:'🎵 Hichkas ترک جدید داره',  sub:'همین الان پخش شد',              time:Date.now()-3600000,read:true, action:'feed'},
+    {id:'n4',type:'system', title:'✨ Early Discover فعال شد', sub:'ترک‌های جدید = +25 Coin bonus', time:Date.now()-86400000,read:true,action:null},
+  ];
+}
+const saveLiked    = () => { try { localStorage.setItem('vibe_liked',JSON.stringify(LIKED)); } catch {} };
+const savePlaylists= () => { try { localStorage.setItem('vibe_pl',JSON.stringify(PLAYLISTS)); } catch {} };
+const saveFollowed = () => { try { localStorage.setItem('vibe_fol',JSON.stringify([...FOLLOWED])); } catch {} };
+const saveNotifs   = () => { try { localStorage.setItem('vibe_notifs',JSON.stringify(NOTIFS)); } catch {} };
+const saveST       = (k,v) => { SETTINGS[k]=v; try { localStorage.setItem('vibe_st',JSON.stringify(SETTINGS)); } catch {} toast('✅ ذخیره شد'); };
+
+// ─── Online/Offline ───────────────────────────────────
+let ONLINE = navigator.onLine;
+window.addEventListener('online',  () => { ONLINE=true;  syncOnline(); });
+window.addEventListener('offline', () => { ONLINE=false; syncOnline(); });
+function syncOnline() {
+  document.getElementById('offbar').classList.toggle('on',!ONLINE);
+  document.getElementById('sdot').className='sdot '+(ONLINE?'on':'off');
+  if(ONLINE){ document.getElementById('feed-list').style.display=''; document.getElementById('feed-offline').style.display='none'; buildFeed(); }
+  else { document.getElementById('feed-list').style.display='none'; document.getElementById('feed-offline').style.display='block'; }
+}
+
+// ─── IndexedDB Cache ──────────────────────────────────
+let DB=null;
+async function openDB() {
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('vibe_c',1);
+    r.onupgradeneeded=e=>{ if(!e.target.result.objectStoreNames.contains('tr')) e.target.result.createObjectStore('tr',{keyPath:'id'}); };
+    r.onsuccess=e=>{ DB=e.target.result; res(DB); };
+    r.onerror=e=>rej(e);
+  });
+}
+const dbGet = id => new Promise(res => { const t=DB.transaction('tr','readonly'); const r=t.objectStore('tr').get(id); r.onsuccess=e=>res(e.target.result||null); r.onerror=()=>res(null); });
+const dbPut = obj => new Promise(res => { const t=DB.transaction('tr','readwrite'); t.objectStore('tr').put(obj); t.oncomplete=()=>res(true); t.onerror=()=>res(false); });
+const dbDel = id => new Promise(res => { const t=DB.transaction('tr','readwrite'); t.objectStore('tr').delete(id); t.oncomplete=()=>res(true); t.onerror=()=>res(false); });
+const dbAll = () => new Promise(res => { const t=DB.transaction('tr','readonly'); const r=t.objectStore('tr').getAll(); r.onsuccess=e=>res(e.target.result||[]); r.onerror=()=>res([]); });
+
+// ─── Local Library ────────────────────────────────────
+let LIB=[], FILTERED=[];
+const aud = document.getElementById('aud');
+
+function handleFiles(files) {
+  const arr=Array.from(files).filter(f=>f.type.startsWith('audio/')||/\.(mp3|wav|flac|ogg|m4a|aac)$/i.test(f.name));
+  if(!arr.length){ toast('⚠️ فایل‌های صوتی انتخاب کن'); return; }
+  arr.forEach(f=>{
+    const url=URL.createObjectURL(f), id='l'+Date.now()+Math.random().toString(36).slice(2,4);
+    const raw=f.name.replace(/\.[^/.]+$/,'');
+    let title=raw,artist='نامشخص';
+    const sep=[' - ',' – ','_-_'].find(s=>raw.includes(s));
+    if(sep){ const p=raw.split(sep); artist=p[0].trim(); title=p.slice(1).join(sep).trim(); }
+    const t={id,title,artist,url,dur:0,size:f.size};
+    const tmp=new Audio(url); tmp.addEventListener('loadedmetadata',()=>{ t.dur=tmp.duration; renderLib(); });
+    LIB.push(t);
+  });
+  FILTERED=[...LIB];
+  S.localC=LIB.length; save();
+  updateMissions(); renderLib(); updateBadge(); updateStats();
+  toast('✅ '+arr.length+' ترک اضافه شد');
+  if(arr.length>=1 && SETTINGS.notifCoin!==false) pushNotif('🎵 Local Music',''+arr.length+' ترک اضافه شد','system');
+}
+const dz=document.getElementById('dz');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dov');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('dov'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dov');handleFiles(e.dataTransfer.files);});
+
+function filterLib(q) {
+  FILTERED=q.trim()?LIB.filter(t=>t.title.toLowerCase().includes(q.toLowerCase())||t.artist.toLowerCase().includes(q.toLowerCase())):[...LIB];
+  renderLib();
+}
+function renderLib() {
+  document.getElementById('lcount').textContent=LIB.length;
+  document.getElementById('lib-count').textContent=FILTERED.length+' ترک';
+  const list=document.getElementById('local-list');
+  if(!FILTERED.length){ list.innerHTML=`<div class="empty"><i class="ti ti-music"></i><p>${LIB.length?'نتیجه‌ای پیدا نشد':'هنوز موزیکی نداری<br>فایل بکش اینجا'}</p></div>`; return; }
+  list.innerHTML=FILTERED.map(t=>{
+    const pl=CUR.id===t.id&&CUR.isLocal;
+    return `<div class="ltc${pl?' pl':''}" onclick="playLocal('${t.id}')">
+      <div class="lcov">🎵</div>
+      <div class="linf"><div class="lt2">${esc(t.title)}</div><div class="la2">${esc(t.artist)}</div></div>
+      <div class="ldur">${fmtT(t.dur)}</div>
+      <button class="lpbtn${pl&&CUR.playing?' on':''}" onclick="event.stopPropagation();playLocal('${t.id}')">
+        <i class="ti ti-${pl&&CUR.playing?'player-pause':'player-play'}"></i>
+      </button>
+    </div>`;
+  }).join('');
+}
+async function renderCached() {
+  const list=document.getElementById('cached-list'), cached=await dbAll();
+  document.getElementById('ccount').textContent=cached.length;
+  document.getElementById('w-ca').textContent=cached.length;
+  if(!cached.length){ list.innerHTML=`<div class="empty"><i class="ti ti-cloud-download"></i><p>هنوز ترکی ذخیره نکردی<br>از فید دکمه ⬇ بزن</p></div>`; return; }
+  list.innerHTML=cached.map(t=>`
+    <div class="cachecard" onclick="playCached('${t.id}')">
+      <div class="lcov" style="background:${t.bg}">${t.emoji||'🎵'}</div>
+      <div class="linf"><div class="lt2">${esc(t.title)}</div><div class="la2" style="color:var(--gr)">${esc(t.artist)} · ✓ ذخیره</div></div>
+      <button onclick="event.stopPropagation();dbDel('${t.id}').then(()=>renderCached())" style="background:none;border:none;cursor:pointer;color:var(--mu);font-size:18px;padding:4px"><i class="ti ti-trash"></i></button>
+    </div>`).join('');
+}
+function switchTab(tab) {
+  document.getElementById('tab-local-content').style.display  = tab==='local'  ? '':'none';
+  document.getElementById('tab-cached-content').style.display = tab==='cached' ? '':'none';
+  document.getElementById('tab-local').classList.toggle('on',  tab==='local');
+  document.getElementById('tab-cached').classList.toggle('on', tab==='cached');
+  if(tab==='cached') renderCached();
+}
+function shufflePlay() {
+  if(!LIB.length){ toast('ابتدا موزیک اضافه کن'); return; }
+  const idx=Math.floor(Math.random()*LIB.length); playLocal(LIB[idx].id); toast('🔀 Shuffle');
+}
+function playAll() {
+  if(!LIB.length){ toast('ابتدا موزیک اضافه کن'); return; }
+  playLocal(LIB[0].id);
+}
+async function clearCache() {
+  const all=await dbAll(); for(const t of all) await dbDel(t.id);
+  renderCached(); toast('🗑️ همه Cached پاک شدن');
+}
+function updateBadge() {
+  const b=document.getElementById('nbadge'),n=LIB.length;
+  b.textContent=n>99?'99+':n; b.classList.toggle('on',n>0);
+}
+
+// ─── Player ───────────────────────────────────────────
+const CUR={id:null,title:'',artist:'',emoji:'🎵',bg:'#1a1a2e',isLocal:false,isCached:false,playing:false,progress:0,dur:0};
+let progT=null,earnT=null,listenSec=0,isShuffle=false,isRepeat=false;
+let sleepTimer=null,sleepEndsAt=0,sleepCountdown=null;
+let QUEUE=[];
+
+function mkWave(id) {
+  const el=document.getElementById('wv-'+id); if(!el)return;
+  const seed=id.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  el.innerHTML=Array.from({length:36},(_,j)=>`<div class="wvb" style="height:${WH[(seed+j)%WH.length]}%"></div>`).join('');
+}
+function updWave(id,pct) {
+  const el=document.getElementById('wv-'+id); if(!el)return;
+  el.querySelectorAll('.wvb').forEach((b,j)=>{
+    const r=j/36; b.classList.toggle('p',r<pct/100); b.classList.toggle('c',Math.abs(r-pct/100)<0.03&&CUR.playing);
+  });
+}
+function setMini(emoji,bg,title,artist,type) {
+  document.getElementById('mini').classList.remove('hide');
+  const cov=document.getElementById('mcov'); cov.style.background=bg; cov.textContent=emoji;
+  document.getElementById('mtitle').textContent=title;
+  document.getElementById('msub').textContent=artist;
+  const bdg=document.getElementById('mbdg'); bdg.className='mbdg '+type;
+  bdg.textContent=type==='local'?'📁 Local':type==='cached'?'💾 Cached':'🌐 Online';
+  document.getElementById('mpfill').className='mpfill'+(type!=='online'?' loc':'');
+  document.getElementById('mplaybtn').innerHTML='<i class="ti ti-player-pause"></i>';
+  document.getElementById('mplaybtn').className=type!=='online'?'mplay loc':'mplay';
+  document.getElementById('mpfill').style.width='0%';
+  // update queue display
+  const qnc=document.getElementById('qncov'); if(qnc){qnc.style.background=bg;qnc.textContent=emoji;}
+  const qnt=document.getElementById('qntitle'); if(qnt) qnt.textContent=title;
+  const qna=document.getElementById('qnartist'); if(qna) qna.textContent=artist;
+}
+function stopAll(){ clearInterval(progT); clearInterval(earnT); }
+
+function playOnline(idx) {
+  if(!ONLINE){ toast('آفلاینی 📡'); navPage('local'); return; }
+  stopAll(); aud.pause(); aud.src='';
+  const t=OT[idx];
+  Object.assign(CUR,{id:t.id,title:t.title,artist:t.artist,emoji:t.emoji,bg:t.bg,isLocal:false,isCached:false,playing:true,progress:0,dur:t.dur});
+  setMini(t.emoji,t.bg,t.title,t.artist,'online');
+  // highlight feed
+  document.querySelectorAll('.pbtn').forEach((b,i)=>{ b.classList.toggle('on',i===idx); b.innerHTML=i===idx?'<i class="ti ti-player-pause"></i>':'<i class="ti ti-player-play"></i>'; });
+  // build queue
+  QUEUE=OT.map((x,i)=>({idx:i,...x})).slice(idx+1).concat(OT.map((x,i)=>({idx:i,...x})).slice(0,idx));
+  startSynthProg(t.dur);
+  startEarnTick(t.reward);
+}
+function playLocal(id) {
+  const t=LIB.find(x=>x.id===id); if(!t)return;
+  stopAll(); aud.pause(); aud.src=t.url;
+  aud.play().catch(e=>toast('خطا: '+e.message));
+  Object.assign(CUR,{id:t.id,title:t.title,artist:t.artist,emoji:'🎵',bg:'#1a1a2e',isLocal:true,isCached:false,playing:true,progress:0});
+  setMini('🎵','#1a1a2e',t.title,t.artist,'local');
+  renderLib();
+}
+async function playCached(id) {
+  const t=await dbGet(id); if(!t){ toast('❌ پیدا نشد'); return; }
+  stopAll(); aud.pause();
+  const url=URL.createObjectURL(new Blob([t.data]));
+  aud.src=url; aud.play().catch(e=>toast('خطا: '+e.message));
+  Object.assign(CUR,{id:t.id,title:t.title,artist:t.artist,emoji:t.emoji||'🎵',bg:t.bg||'#1a1a2e',isLocal:false,isCached:true,playing:true,progress:0});
+  setMini(t.emoji||'🎵',t.bg||'#1a1a2e',t.title,t.artist,'cached');
+}
+
+aud.addEventListener('timeupdate',()=>{
+  const d=aud.duration||1,c=aud.currentTime;
+  CUR.progress=(c/d)*100;
+  document.getElementById('mpfill').style.width=CUR.progress+'%';
+  if(CUR.id) updWave(CUR.id,CUR.progress);
+  listenSec+=0.25; S.weekHours=(S.weekHours||0)+0.25/3600;
+});
+aud.addEventListener('ended',()=>{
+  if(isRepeat&&CUR.isLocal){ aud.currentTime=0; aud.play(); return; }
+  if(CUR.isLocal){
+    const i=LIB.findIndex(t=>t.id===CUR.id);
+    if(LIB.length>1) playLocal(LIB[isShuffle?Math.floor(Math.random()*LIB.length):(i+1)%LIB.length].id);
+  }
+});
+aud.addEventListener('error',()=>toast('❌ خطا در بارگذاری'));
+
+function startSynthProg(dur) {
+  const step=100/(dur/0.3);
+  clearInterval(progT);
+  progT=setInterval(()=>{
+    if(!CUR.playing)return;
+    CUR.progress=Math.min(100,CUR.progress+step);
+    document.getElementById('mpfill').style.width=CUR.progress+'%';
+    if(CUR.id) updWave(CUR.id,CUR.progress);
+    listenSec+=0.3; S.weekHours=(S.weekHours||0)+0.3/3600;
+    if(CUR.progress>=100){ clearInterval(progT); onOnlineComplete(); }
+  },300);
+}
+function onOnlineComplete() {
+  const t=OT.find(x=>x.id===CUR.id); if(!t)return;
+  // report به backend
+  reportListenToAPI(t.id, 1.0, false, false).then(r => {
+    if (r?.coins_earned) {
+      // از API واقعی Coin گرفتیم
+      S.coins += r.coins_earned; S.totalEarned = (S.totalEarned||0) + r.coins_earned;
+      S.txs.unshift({n:r.coins_earned, desc:'🎵 Listen — '+t.title, type:'earn', ts:Date.now()});
+      updHdr(); updWallet();
+      toast('✅ +'+r.coins_earned+' Coin!');
+    } else {
+      // offline mode — local state
+      addCoins(t.reward,'🎵 Listen — '+t.title,'earn');
+      toast('✅ +'+t.reward+' Coin!');
+    }
+  }).catch(()=>{
+    addCoins(t.reward,'🎵 Listen — '+t.title,'earn');
+    toast('✅ +'+t.reward+' Coin!');
+  });
+  addXP(20); S.listenC++; updateMissions(); updateStats(); save();
+  if(isRepeat){ CUR.progress=0; startSynthProg(t.dur); return; }
+  const next=isShuffle?Math.floor(Math.random()*OT.length):(OT.findIndex(x=>x.id===CUR.id)+1)%OT.length;
+  if(SETTINGS.autoplay) setTimeout(()=>playOnline(next),1400);
+}
+function startEarnTick(r) {
+  clearInterval(earnT);
+  earnT=setInterval(()=>{ if(CUR.playing) document.getElementById('msub').textContent=CUR.artist; },3000);
+}
+
+function togglePlay() {
+  if(!CUR.id)return;
+  CUR.playing=!CUR.playing;
+  document.getElementById('mplaybtn').innerHTML=CUR.playing?'<i class="ti ti-player-pause"></i>':'<i class="ti ti-player-play"></i>';
+  if(CUR.isLocal||CUR.isCached){ CUR.playing?aud.play():aud.pause(); }
+  else{ if(CUR.playing) startSynthProg(CUR.dur); else clearInterval(progT); }
+  renderLib();
+}
+function prevTr() {
+  if(CUR.isLocal){ const i=LIB.findIndex(t=>t.id===CUR.id); playLocal(LIB[i<=0?LIB.length-1:i-1].id); }
+  else if(!CUR.isCached){ const i=OT.findIndex(t=>t.id===CUR.id); playOnline((i-1+OT.length)%OT.length); }
+}
+function nextTr() {
+  if(isRepeat&&!CUR.isLocal&&!CUR.isCached){ const i=OT.findIndex(t=>t.id===CUR.id); if(i>=0){CUR.progress=0;startSynthProg(OT[i].dur);return;} }
+  if(CUR.isLocal){ const i=LIB.findIndex(t=>t.id===CUR.id); playLocal(LIB[isShuffle?Math.floor(Math.random()*LIB.length):(i+1)%LIB.length].id); }
+  else if(!CUR.isCached){ playOnline(isShuffle?Math.floor(Math.random()*OT.length):(OT.findIndex(t=>t.id===CUR.id)+1)%OT.length); }
+}
+function seekMini(e) {
+  const r=document.getElementById('mpwrap').getBoundingClientRect(),p=(e.clientX-r.left)/r.width;
+  if(CUR.isLocal||CUR.isCached) aud.currentTime=p*(aud.duration||0);
+  else{ CUR.progress=p*100; document.getElementById('mpfill').style.width=CUR.progress+'%'; }
+}
+function toggleShuffle(btn){ isShuffle=!isShuffle; btn.classList.toggle('on',isShuffle); toast(isShuffle?'🔀 Shuffle روشن':'🔀 خاموش'); }
+function toggleRepeat(btn){ isRepeat=!isRepeat; btn.classList.toggle('on',isRepeat); toast(isRepeat?'🔁 Repeat روشن':'🔁 خاموش'); }
+
+// Sleep Timer
+function setSleep(min) {
+  clearTimeout(sleepTimer); clearInterval(sleepCountdown);
+  if(!min){ sleepEndsAt=0; document.getElementById('sleep-label').textContent='Sleep'; document.getElementById('sleep-btn').classList.remove('on'); document.getElementById('sleep-status').textContent='Timer فعال نیست'; closeOv('ov-sleep'); toast('⏰ Timer لغو شد'); return; }
+  sleepEndsAt=Date.now()+min*60000;
+  document.getElementById('sleep-btn').classList.add('on');
+  sleepTimer=setTimeout(()=>{
+    aud.pause(); CUR.playing=false;
+    document.getElementById('mplaybtn').innerHTML='<i class="ti ti-player-play"></i>';
+    document.getElementById('sleep-label').textContent='Sleep';
+    document.getElementById('sleep-btn').classList.remove('on');
+    clearInterval(sleepCountdown);
+    toast('😴 موزیک متوقف شد'); pushNotif('😴 Sleep Timer','موزیک متوقف شد','system');
+  },min*60000);
+  sleepCountdown=setInterval(()=>{
+    const rem=Math.max(0,sleepEndsAt-Date.now()); if(!rem){clearInterval(sleepCountdown);return;}
+    const m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);
+    document.getElementById('sleep-label').textContent=m+':'+String(s).padStart(2,'0');
+    document.getElementById('sleep-status').textContent='فعاله — '+m+' دق '+s+' ث';
+  },1000);
+  document.getElementById('sleep-status').textContent='فعاله — '+min+' دقیقه';
+  closeOv('ov-sleep'); toast('⏰ Sleep Timer: '+min+' دقیقه');
+}
+
+// Download track
+async function downloadTrack(trackId) {
+  const t=OT.find(x=>x.id===trackId); if(!t)return;
+  const btn=document.getElementById('dlbtn-'+trackId);
+  if(btn){ btn.innerHTML='<i class="ti ti-loader spin"></i>'; btn.disabled=true; }
+  toast('⬇ در حال ذخیره...');
+  await new Promise(r=>setTimeout(r,1500));
+  await dbPut({id:t.id,title:t.title,artist:t.artist,emoji:t.emoji,bg:t.bg,data:new ArrayBuffer(0),ts:Date.now()});
+  if(btn){ btn.innerHTML='<i class="ti ti-check"></i>'; btn.classList.add('cached'); btn.disabled=false; }
+  S.dlC++; updateMissions(); updateStats(); save();
+  addCoins(5,'💾 ذخیره آفلاین','bonus');
+  renderCached(); document.getElementById('ccount').textContent=S.dlC;
+  document.getElementById('w-ca').textContent=S.dlC;
+  toast('✅ ذخیره شد — آفلاین هم پخش میشه');
+}
+
+// ─── Economy ──────────────────────────────────────────
+function addCoins(n,desc,type) {
+  S.coins+=n; if(n>0) S.totalEarned=(S.totalEarned||0)+n;
+  if(!S.txs) S.txs=[];
+  S.txs.unshift({n,desc,type,ts:Date.now()});
+  if(S.txs.length>60) S.txs=S.txs.slice(0,60);
+  updHdr(); updWallet();
+  if(n>=25 && SETTINGS.notifCoin) pushNotif('🪙 +'+n+' Coin!',desc,'coin');
+  updProfMenu();
+}
+function addXP(n){ S.xp+=n; S.level=Math.max(1,Math.floor(S.xp/500)+1); updProfile(); }
+function updHdr(){ document.getElementById('hco').textContent=S.coins.toLocaleString(); document.getElementById('hxp').textContent=S.xp.toLocaleString(); }
+
+// ─── Missions ─────────────────────────────────────────
+const MDEFS=[
+  {id:'m0',get:()=>S.listenC, max:5,rew:50, xp:50},
+  {id:'m1',get:()=>S.likeC,  max:3,rew:30, xp:30},
+  {id:'m2',get:()=>S.shareC, max:1,rew:20, xp:20},
+  {id:'m3',get:()=>S.dlC,    max:1,rew:25, xp:25},
+];
+function updateMissions() {
+  MDEFS.forEach((m,i)=>{
+    const cur=m.get(),pct=Math.min(100,(cur/m.max)*100);
+    const f=document.getElementById('mf'+i),s=document.getElementById('ms'+i);
+    if(f)f.style.width=pct+'%'; if(s)s.textContent=Math.min(cur,m.max)+' از '+m.max;
+    const card=document.getElementById('mc'+i);
+    if(cur>=m.max&&!S.completedM.includes(m.id)){
+      S.completedM.push(m.id); if(card)card.classList.add('done');
+      addCoins(m.rew,'🎯 Mission!','bonus'); addXP(m.xp); save();
+      toast('🎯 ماموریت تموم شد! +'+m.rew+' Coin');
+      if(SETTINGS.notifMission) pushNotif('🎯 ماموریت!','جایزه‌ات رو بگیر','mission','missions');
+    }
+  });
+  const wh=S.weekHours||0;
+  const wf=document.getElementById('mf-wk'),ws=document.getElementById('ms-wk');
+  if(wf)wf.style.width=Math.min(100,(wh/20)*100)+'%'; if(ws)ws.textContent=wh.toFixed(1)+' از ۲۰ ساعت';
+  const lc=LIB.length;
+  const lf=document.getElementById('mf-loc'),ls=document.getElementById('ms-loc');
+  if(lf)lf.style.width=Math.min(100,(lc/10)*100)+'%'; if(ls)ls.textContent=lc+' از ۱۰';
+  const rc=document.getElementById('rcode'); if(rc) rc.textContent=S.ref||'---';
+}
+
+// ─── Wallet ───────────────────────────────────────────
+function updWallet() {
+  const wa=document.getElementById('wamt'); if(wa)wa.textContent=S.coins.toLocaleString()+' 🪙';
+  const ws=document.getElementById('wsub'); if(ws)ws.textContent='≈ '+(S.coins*15).toLocaleString()+' تومان · نرخ ۱۵ تومان/Coin';
+  const ww=document.getElementById('w-wk'); if(ww)ww.textContent='+'+Math.round((S.totalEarned||0)*0.1)+' 🪙';
+  const wh=document.getElementById('w-hr'); if(wh)wh.textContent=(S.weekHours||0).toFixed(1)+'h';
+  const wl=document.getElementById('w-lo'); if(wl)wl.textContent=LIB.length;
+  buildTx();
+}
+function buildTx() {
+  const list=document.getElementById('txlist'); if(!list)return;
+  const txs=(S.txs||[]).slice(0,20);
+  if(!txs.length){list.innerHTML='<div style="padding:20px;text-align:center;color:var(--mu);font-size:13px">هنوز تراکنشی نداری</div>';return;}
+  list.innerHTML=txs.map(tx=>`
+    <div class="txi">
+      <div class="txic ${tx.type==='earn'?'e':tx.type==='bonus'?'b':'sp'}"><i class="ti ti-${tx.type==='earn'?'coin':tx.type==='bonus'?'trending-up':'shopping-cart'}"></i></div>
+      <div style="flex:1"><div style="font-size:13px">${esc(tx.desc)}</div><div class="txd">${ago(tx.ts)}</div></div>
+      <div class="txa ${tx.n>=0?'pos':'neg'}">${tx.n>=0?'+':''}${tx.n} 🪙</div>
+    </div>`).join('');
+}
+function doWithdraw() {
+  const a=parseInt(document.getElementById('wd-a').value),c=document.getElementById('wd-c').value.trim();
+  if(!a||a<100){toast('⚠️ حداقل ۱۰۰ Coin');return;}
+  if(a>S.coins){toast('⚠️ موجودی کافی نیست');return;}
+  if(!c){toast('⚠️ شماره کارت وارد کن');return;}
+  addCoins(-a,'💸 برداشت ****'+c.slice(-4),'sp'); save(); updWallet(); updHdr();
+  closeOv('ov-wd'); toast('✅ ثبت شد — ۲۴ ساعت دیگه');
+}
+
+// ─── Profile ──────────────────────────────────────────
+function updProfile() {
+  const lvl=S.level||1,lbl=LVLS[Math.min(lvl-1,LVLS.length-1)];
+  document.getElementById('pname').textContent=S.username;
+  document.getElementById('phdl').textContent=S.handle;
+  document.getElementById('plvl-t').textContent='Level '+lvl+' — '+lbl;
+  document.getElementById('xp-l').textContent='Level '+lvl;
+  document.getElementById('xp-c').textContent='XP: '+(S.xp||0).toLocaleString();
+  document.getElementById('xp-n').textContent='بعدی: '+(lvl*500).toLocaleString();
+  const pct=Math.min(100,((S.xp%500)/500)*100);
+  document.getElementById('xpf').style.width=pct+'%';
+  document.getElementById('xp-p').textContent=pct.toFixed(0)+'٪';
+  // badges
+  const brow=document.getElementById('brow'); if(!brow)return;
+  const bs=[
+    {n:'Early Bird',    i:'ti-bolt',           c:S.listenC>=1},
+    {n:'Trend Hunter',  i:'ti-trending-up',    c:(S.totalEarned||0)>=50},
+    {n:'Loyal Fan',     i:'ti-heart-filled',   c:S.likeC>=10,   col:'color:var(--pk)'},
+    {n:'DJ Local',      i:'ti-music',          c:LIB.length>=5, col:'color:var(--am)'},
+    {n:'Cacher',        i:'ti-cloud-download', c:S.dlC>=3,      col:'color:var(--gr)'},
+    {n:'Social Star',   i:'ti-share',          c:S.shareC>=5,   col:'color:var(--bl)'},
+  ];
+  brow.innerHTML=bs.map(b=>`<div class="bcard${b.c?' earn':' lock'}"><i class="ti ${b.i}"${b.col?' style="'+b.col+'"':''}></i><div class="bname">${b.n}</div></div>`).join('');
+}
+function updateStats() {
+  document.getElementById('st-ls').textContent=S.listenC||0;
+  document.getElementById('st-co').textContent=S.totalEarned||0;
+  document.getElementById('st-lo').textContent=LIB.length;
+  document.getElementById('st-lk').textContent=S.likeC||0;
+}
+function updProfMenu() {
+  const qc=document.getElementById('qm-coins'); if(qc)qc.textContent=(S.coins||0).toLocaleString()+' 🪙';
+  const ql=document.getElementById('qm-liked'); if(ql)ql.textContent=LIKED.length;
+  const qp=document.getElementById('qm-pl');    if(qp)qp.textContent=PLAYLISTS.length;
+  const qn=document.getElementById('qm-notifs'); if(qn){const uc=NOTIFS.filter(n=>!n.read).length;qn.textContent=uc;qn.style.display=uc>0?'':'none';}
+}
+function saveProfile() {
+  const n=document.getElementById('ep-n').value.trim(),h=document.getElementById('ep-h').value.trim();
+  if(n)S.username=n; if(h)S.handle=h.startsWith('@')?h:'@'+h;
+  save(); updProfile(); closeOv('ov-ep'); toast('✅ ذخیره شد');
+}
+function copyRef(){ navigator.clipboard?.writeText('vibe.app/r/'+(S.ref||'')).catch(()=>{}); toast('🔗 لینک کپی شد'); }
+function doReset() {
+  const ref=S.ref; S={...DEF,ref}; LIKED=[]; saveLiked();
+  aud.pause(); aud.src=''; CUR.id=null; CUR.playing=false;
+  document.getElementById('mini').classList.add('hide');
+  save(); buildFeed(); renderLib(); updateMissions(); updWallet(); updProfile(); updateStats(); updateBadge(); updHdr();
+  toast('🗑️ همه داده‌ها پاک شدن');
+}
+
+// ─── Feed ─────────────────────────────────────────────
+function buildFeed() {
+  const list=document.getElementById('feed-list');
+  list.innerHTML=OT.map((t,i)=>`
+    <div class="tc" id="tc-${t.id}">
+      <div class="tctop">
+        <div class="tccov" style="background:${t.bg}">${t.emoji}</div>
+        <div class="tcinfo">
+          <div class="tct">${esc(t.title)}</div>
+          <div class="tca" onclick="openArtistPage('${t.artistId}')">${esc(t.artist)} <i class="ti ti-external-link" style="font-size:10px"></i></div>
+          <div class="tcm">
+            <span class="bdg b${t.badge}">${t.blbl}</span>
+            ${t.hasV?`<span class="bdg bmv" onclick="openVideo('${t.id}')">🎬 MV</span>`:''}
+            <span style="font-size:10px;color:var(--mu)">${fmtT(t.dur)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="wvwrap" id="wv-${t.id}" onclick="seekWave('${t.id}',event)"></div>
+      <div class="tprog" onclick="seekWave('${t.id}',event)"><div class="tpfill" id="tp-${t.id}" style="width:0%"></div></div>
+      <div class="tcacts">
+        <button class="abtn" id="lb-${t.id}" onclick="doLike(this,'${t.id}')"><i class="ti ti-heart"></i></button>
+        <button class="abtn" id="sb-${t.id}" onclick="doSave(this,'${t.id}')"><i class="ti ti-bookmark"></i></button>
+        <button class="abtn" onclick="doShare('${esc(t.title)}')"><i class="ti ti-share"></i></button>
+        <button class="abtn" id="dlbtn-${t.id}" onclick="downloadTrack('${t.id}')"><i class="ti ti-cloud-download"></i></button>
+        <button class="abtn" onclick="addToPlaylist(${i})"><i class="ti ti-playlist-add"></i></button>
+        <button class="pbtn" id="opb-${i}" onclick="playOnline(${i})"><i class="ti ti-player-play"></i></button>
+      </div>
+      <div class="dlprog" id="dlbar-${t.id}"></div>
+      <div class="erow${t.et==='early'?' early':''}">
+        <i class="ti ti-coin" style="font-size:15px;color:${t.et==='early'?'var(--gr)':'var(--am)'}"></i>
+        <span>${t.earn}</span>
+      </div>
+    </div>`).join('');
+  OT.forEach(t=>mkWave(t.id));
+}
+function chip(el){ el.closest('.chips').querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); el.classList.add('on'); }
+function seekWave(id,e) {
+  if(CUR.id!==id)return;
+  const el=document.getElementById('wv-'+id), r=el.getBoundingClientRect(), p=((e.clientX-r.left)/r.width)*100;
+  if(CUR.isLocal||CUR.isCached) aud.currentTime=(p/100)*(aud.duration||0);
+  else{ CUR.progress=p; document.getElementById('mpfill').style.width=p+'%'; updWave(id,p); }
+}
+
+// ─── Video Feed ───────────────────────────────────────
+function buildVideoFeed() {
+  const list=document.getElementById('video-list'),vt=OT.filter(t=>t.hasV);
+  document.getElementById('vcount').textContent=vt.length+' ویدیو';
+  if(!vt.length){list.innerHTML=`<div class="empty"><i class="ti ti-brand-youtube"></i><p>هنوز ویدیویی نیست</p></div>`;return;}
+  list.innerHTML=vt.map(t=>`
+    <div class="vc" onclick="openVideo('${t.id}')">
+      <div class="vthumb" style="background:linear-gradient(145deg,${t.bg},#000)">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.13">${t.emoji}</div>
+        <div class="vtcenter"><div class="vtpbtn"><i class="ti ti-player-play" style="font-size:20px"></i></div></div>
+        <div class="vttl"><span class="bdg b${t.badge}">${t.blbl}</span></div>
+        <div class="vttr" style="background:rgba(248,113,113,.85);border-radius:6px;font-size:9px;padding:2px 7px;color:#fff;font-weight:600">MV</div>
+        <div class="vtbl">${fmtT(t.dur)}</div>
+        <div class="vtbr">+${t.vr} 🪙</div>
+      </div>
+      <div class="vcinfo">
+        <div class="vct">${esc(t.title)}</div><div class="vca">${esc(t.artist)}</div>
+        <div class="vcmeta"><span style="color:var(--am);font-size:11px">+${t.vr} Coin برای تماشا</span></div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── Video Player ─────────────────────────────────────
+const VCUR={id:null,playing:false,progress:0,dur:0,muted:false};
+let vProgT=null,vEarnT=null,vizAnim=null;
+const vidEl=document.getElementById('vid-el'), vizCvs=document.getElementById('viz-canvas'), vizCtx=vizCvs.getContext('2d');
+
+function openVideo(id) {
+  const t=OT.find(x=>x.id===id); if(!t||!t.hasV)return;
+  VCUR.id=id; VCUR.playing=true; VCUR.progress=0; VCUR.dur=t.dur; VCUR.muted=false;
+  document.getElementById('vtitle').textContent=t.title+' — '+t.artist;
+  document.getElementById('vcbdg').textContent='+'+t.vr+' Coin';
+  document.getElementById('vearn-txt').textContent='کامل ببین +'+t.vr+' Coin';
+  document.getElementById('vpfill').style.width='0%';
+  document.getElementById('vtime').textContent='0:00 / '+fmtT(t.dur);
+  document.getElementById('vcplaybtn').innerHTML='<i class="ti ti-player-pause"></i>';
+  document.getElementById('vpov').classList.add('hide');
+  document.getElementById('vmute-btn').innerHTML='<i class="ti ti-volume"></i>';
+  vidEl.style.display='none'; vizCvs.style.display='block';
+  resizeViz(); startVisualizer(t);
+  document.getElementById('vov').classList.add('on');
+  document.body.style.overflow='hidden';
+  startVidProg(t.dur,t.vr);
+}
+function closeVideo() {
+  clearInterval(vProgT); clearInterval(vEarnT); cancelAnimationFrame(vizAnim);
+  vidEl.pause(); vidEl.src='';
+  document.getElementById('vov').classList.remove('on');
+  document.body.style.overflow='hidden';
+  VCUR.playing=false;
+}
+function toggleVidPlay() {
+  VCUR.playing=!VCUR.playing;
+  document.getElementById('vcplaybtn').innerHTML=VCUR.playing?'<i class="ti ti-player-pause"></i>':'<i class="ti ti-player-play"></i>';
+  document.getElementById('vpov').classList.toggle('hide',VCUR.playing);
+}
+function vidSkip(s){ VCUR.progress=Math.max(0,Math.min(100,VCUR.progress+(s/VCUR.dur)*100)); document.getElementById('vpfill').style.width=VCUR.progress+'%'; }
+function seekVid(e){ const r=document.getElementById('vpbar').getBoundingClientRect(); VCUR.progress=((e.clientX-r.left)/r.width)*100; document.getElementById('vpfill').style.width=VCUR.progress+'%'; }
+function toggleVidMute(){ VCUR.muted=!VCUR.muted; vidEl.muted=VCUR.muted; document.getElementById('vmute-btn').innerHTML=VCUR.muted?'<i class="ti ti-volume-off"></i>':'<i class="ti ti-volume"></i>'; }
+function startVidProg(dur,reward) {
+  clearInterval(vProgT); clearInterval(vEarnT);
+  const step=100/(dur/0.5);
+  vProgT=setInterval(()=>{
+    if(!VCUR.playing)return;
+    VCUR.progress=Math.min(100,VCUR.progress+step);
+    document.getElementById('vpfill').style.width=VCUR.progress+'%';
+    document.getElementById('vtime').textContent=fmtT(VCUR.progress/100*dur)+' / '+fmtT(dur);
+    if(VCUR.progress>=100){clearInterval(vProgT);onVidComplete(reward);}
+  },500);
+}
+function onVidComplete(reward) {
+  clearInterval(vEarnT);
+  const t=OT.find(x=>x.id===VCUR.id);
+  if(VCUR.muted){toast('🚫 صدا خاموش بود — بدون Reward');setTimeout(closeVideo,1500);return;}
+  addCoins(reward,'🎬 Video — '+(t?t.title:''),'bonus');
+  addXP(30); S.listenC++; updateMissions(); updateStats(); save();
+  toast('🎬 +'+reward+' Coin — ویدیو کامل!');
+  setTimeout(closeVideo,1800);
+}
+function resizeViz(){const s=document.getElementById('vscreen');vizCvs.width=s.offsetWidth||380;vizCvs.height=s.offsetHeight||300;}
+window.addEventListener('resize',()=>{if(document.getElementById('vov').classList.contains('on'))resizeViz();});
+function startVisualizer(track) {
+  cancelAnimationFrame(vizAnim);
+  const W=vizCvs.width,H=vizCvs.height,bars=56,bw=(W/bars)*0.7;
+  let frame=0;
+  function draw(){
+    if(!document.getElementById('vov').classList.contains('on')){cancelAnimationFrame(vizAnim);return;}
+    vizCtx.clearRect(0,0,W,H);
+    const g=vizCtx.createLinearGradient(0,0,0,H); g.addColorStop(0,track.bg+'cc'); g.addColorStop(1,'#000');
+    vizCtx.fillStyle=g; vizCtx.fillRect(0,0,W,H);
+    vizCtx.globalAlpha=.07; vizCtx.font=`${H*.38}px serif`; vizCtx.textAlign='center'; vizCtx.fillStyle='#fff';
+    vizCtx.fillText(track.emoji,W/2,H/2+H*.1); vizCtx.globalAlpha=1;
+    const cy=H*.65;
+    for(let i=0;i<bars;i++){
+      const x=i*(W/bars),amp=VCUR.playing?Math.sin(frame*.09+i*.35)*.35+.5+Math.sin(frame*.14+i*.7)*.15:Math.sin(i*.5)*.12+.08;
+      const h=amp*H*.42;
+      vizCtx.globalAlpha=.5+amp*.5; vizCtx.fillStyle='rgba(167,139,250,.8)';
+      if(vizCtx.roundRect) vizCtx.roundRect(x+(W/bars-bw)/2,cy-h,bw,h,3); else vizCtx.fillRect(x+(W/bars-bw)/2,cy-h,bw,h);
+      vizCtx.fill();
+      vizCtx.globalAlpha=(.5+amp*.5)*.35; vizCtx.fillStyle='rgba(167,139,250,.5)';
+      if(vizCtx.roundRect) vizCtx.roundRect(x+(W/bars-bw)/2,cy,bw,h*.35,3); else vizCtx.fillRect(x+(W/bars-bw)/2,cy,bw,h*.35);
+      vizCtx.fill();
+    }
+    vizCtx.globalAlpha=1;
+    vizCtx.fillStyle='rgba(235,235,245,.9)'; vizCtx.font=`bold ${Math.min(22,W*.05)}px Vazirmatn,sans-serif`; vizCtx.textAlign='center';
+    vizCtx.fillText(track.title,W/2,H*.11);
+    vizCtx.font=`${Math.min(14,W*.033)}px Vazirmatn,sans-serif`; vizCtx.fillStyle='rgba(167,139,250,.9)';
+    vizCtx.fillText(track.artist,W/2,H*.11+Math.min(22,W*.05)*1.4);
+    const pr=VCUR.progress/100,cx=W/2,cy2=H*.83,rad=20;
+    vizCtx.strokeStyle='rgba(255,255,255,.15)'; vizCtx.lineWidth=3; vizCtx.beginPath(); vizCtx.arc(cx,cy2,rad,0,Math.PI*2); vizCtx.stroke();
+    vizCtx.strokeStyle='#f87171'; vizCtx.beginPath(); vizCtx.arc(cx,cy2,rad,-Math.PI/2,-Math.PI/2+pr*Math.PI*2); vizCtx.stroke();
+    vizCtx.fillStyle='rgba(235,235,245,.8)'; vizCtx.font='10px sans-serif'; vizCtx.fillText(Math.round(VCUR.progress)+'%',cx,cy2+3.5);
+    frame++; vizAnim=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ─── Actions ──────────────────────────────────────────
+function doLike(btn,id) {
+  btn.classList.toggle('liked');
+  const ic=btn.querySelector('i');
+  if(btn.classList.contains('liked')){
+    ic.className='ti ti-heart-filled';
+    addCoins(5,'❤️ Like','earn'); addXP(10); S.likeC++;
+    // add to liked
+    const t=OT.find(x=>x.id===id),idx=OT.indexOf(t);
+    if(t&&!LIKED.find(l=>l.idx===idx)) LIKED.push({idx,title:t.title,artist:t.artist,emoji:t.emoji,bg:t.bg,dur:t.dur});
+    saveLiked(); updateMissions(); updateStats(); save();
+    toast('❤️ +5 Coin');
+  } else {
+    ic.className='ti ti-heart';
+    const t=OT.find(x=>x.id===id),idx=OT.indexOf(t);
+    LIKED=LIKED.filter(l=>l.idx!==idx); saveLiked();
+  }
+  updProfMenu();
+}
+function doSave(btn,id) {
+  btn.classList.toggle('saved');
+  const ic=btn.querySelector('i');
+  if(btn.classList.contains('saved')){ic.className='ti ti-bookmark-filled';addCoins(3,'🔖 Save','earn');toast('🔖 +3 Coin');}
+  else ic.className='ti ti-bookmark';
+  save();
+}
+function doShare(title){addCoins(15,'📤 Share — '+title,'earn');addXP(15);S.shareC++;updateMissions();updateStats();save();toast('📤 +15 Coin');}
+
+// ─── Liked Tracks ─────────────────────────────────────
+function renderLiked() {
+  const list=document.getElementById('liked-list'),cnt=document.getElementById('liked-count');
+  if(cnt)cnt.textContent=LIKED.length+' ترک';
+  if(!list)return;
+  if(!LIKED.length){list.innerHTML=`<div class="empty"><i class="ti ti-heart"></i><p>هنوز ترکی لایک نکردی</p></div>`;return;}
+  list.innerHTML=LIKED.map(t=>`
+    <div class="ltc" onclick="playOnline(${t.idx})">
+      <div class="lcov" style="background:${t.bg}">${t.emoji}</div>
+      <div class="linf"><div class="lt2">${esc(t.title)}</div><div class="la2">${esc(t.artist)}</div></div>
+      <div class="ldur">${fmtT(t.dur)}</div>
+      <button class="lpbtn" onclick="event.stopPropagation();playOnline(${t.idx})"><i class="ti ti-player-play"></i></button>
+    </div>`).join('');
+}
+
+// ─── Queue ────────────────────────────────────────────
+function renderQueue() {
+  const qnc=document.getElementById('qncov'); if(qnc){qnc.style.background=CUR.bg;qnc.textContent=CUR.emoji;}
+  const qnt=document.getElementById('qntitle'); if(qnt)qnt.textContent=CUR.id?CUR.title:'چیزی پخش نمیشه';
+  const qna=document.getElementById('qnartist'); if(qna)qna.textContent=CUR.artist||'—';
+  const list=document.getElementById('queue-list');
+  if(!list)return;
+  const next=QUEUE.slice(0,7);
+  if(!next.length){list.innerHTML='<div style="padding:20px;text-align:center;color:var(--mu);font-size:13px">صف خالیه</div>';return;}
+  list.innerHTML=next.map((t,i)=>`
+    <div class="qitem" onclick="playOnline(${t.idx})">
+      <div style="width:22px;text-align:center;font-size:11px;color:var(--mu);flex-shrink:0">${i+1}</div>
+      <div class="lcov" style="background:${t.bg};width:38px;height:38px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px">${t.emoji}</div>
+      <div class="linf"><div class="lt2" style="font-size:13px">${esc(t.title)}</div><div class="la2">${esc(t.artist)}</div></div>
+      <div style="font-size:10px;color:var(--mu)">${fmtT(t.dur)}</div>
+    </div>`).join('');
+}
+
+// ─── Discover / Search ────────────────────────────────
+const SDATA=[
+  {type:'track',title:'نه بدون تو',sub:'Hichkas · Rap',emoji:'🎵',bg:'#1a0a3d',idx:0},
+  {type:'track',title:'ساعت صفر',sub:'Leito · R&B',emoji:'🌿',bg:'#0a2d1a',idx:1},
+  {type:'track',title:'آتشفشان',sub:'Sijal · Trap',emoji:'🔶',bg:'#2d1a0a',idx:2},
+  {type:'track',title:'دریا',sub:'Tataloo · Pop',emoji:'🌊',bg:'#0a1a2d',idx:3},
+  {type:'artist',title:'Hichkas',sub:'84.2K فالوور',emoji:'🎤',bg:'#1a0a3d',id:'hichkas'},
+  {type:'artist',title:'Sijal',sub:'120K فالوور',emoji:'🔥',bg:'#2d1a0a',id:'sijal'},
+  {type:'artist',title:'Behzad Leito',sub:'62K فالوور',emoji:'🌿',bg:'#0a2d1a',id:'leito'},
+  {type:'artist',title:'Tataloo',sub:'210K فالوور',emoji:'🌊',bg:'#0a1a2d',id:'tataloo'},
+];
+let srchT;
+function onSearch(q) {
+  clearTimeout(srchT);
+  const cl=document.getElementById('srch-clear'); if(cl)cl.style.display=q?'block':'none';
+  if(!q.trim()){hideSearch();return;}
+  srchT=setTimeout(()=>runSearch(q),220);
+}
+function hideSearch(){ document.getElementById('srch-results').style.display='none'; document.getElementById('disc-default').style.display=''; }
+function clearSearch(){ document.getElementById('srch-inp').value=''; document.getElementById('srch-clear').style.display='none'; hideSearch(); }
+function runSearch(q) {
+  const res=SDATA.filter(d=>d.title.toLowerCase().includes(q.toLowerCase())||d.sub.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('srch-list').innerHTML=res.length
+    ?res.map(r=>`<div class="srid" onclick="${r.type==='track'?'playOnline('+r.idx+')':('openArtistPage(\''+r.id+'\')')}">
+      <div class="lcov" style="background:${r.bg};width:42px;height:42px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px">${r.emoji}</div>
+      <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.title)}</div><div style="font-size:11px;color:var(--mu)">${esc(r.sub)}</div></div>
+      <span class="srbdg ${r.type==='track'?'t':'a'}">${r.type==='track'?'ترک':'آرتیست'}</span>
+    </div>`).join('')
+    :'<div style="padding:20px;text-align:center;color:var(--mu);font-size:13px">نتیجه‌ای پیدا نشد</div>';
+  document.getElementById('srch-results').style.display=''; document.getElementById('disc-default').style.display='none';
+}
+
+// ─── Artist Profile ───────────────────────────────────
+let currentArtistId=null;
+function openArtistPage(id) {
+  const a=ARTISTS[id]; if(!a)return;
+  currentArtistId=id;
+  document.getElementById('apcover').style.background=`linear-gradient(135deg,${a.bg},#000)`;
+  document.getElementById('apemoji').textContent=a.emoji;
+  document.getElementById('apava').textContent=a.emoji;
+  document.getElementById('apava').style.background=`radial-gradient(circle,${a.bg},#000)`;
+  document.getElementById('apname').textContent=a.name;
+  document.getElementById('aphdl').textContent=a.hdl;
+  document.getElementById('apstr').textContent=a.str;
+  document.getElementById('apfol').textContent=a.fol;
+  document.getElementById('aptrs').textContent=a.trs;
+  const isF=FOLLOWED.has(id);
+  const fb=document.getElementById('apfbtn');
+  fb.textContent=isF?'✓ دنبال شده':'+ دنبال کن'; fb.className='apfbtn '+(isF?'uf':'f');
+  // links from track data
+  const t=OT.find(x=>x.artistId===id);
+  document.getElementById('aplinkrow').innerHTML=(t?t.links:[]).map(l=>`
+    <div class="aplinkchip" onclick="toast('🔗 ${l.n} — ${l.f}')">
+      <span style="font-size:16px">${l.i}</span>
+      <span style="font-size:12px;font-weight:500">${l.n}</span>
+      <span style="font-size:10px;color:var(--mu)">${l.f}</span>
+    </div>`).join('');
+  // tracks
+  const tracks=OT.filter(x=>x.artistId===id);
+  document.getElementById('aptracks').innerHTML=tracks.map((t,i)=>`
+    <div class="tc" style="margin:0 14px 10px" onclick="playOnline(${OT.indexOf(t)})">
+      <div class="tctop">
+        <div class="tccov" style="background:${t.bg}">${t.emoji}</div>
+        <div class="tcinfo"><div class="tct">${esc(t.title)}</div><div class="tca">${esc(t.artist)}</div><div class="tcm"><span class="bdg b${t.badge}">${t.blbl}</span><span style="font-size:10px;color:var(--mu)">${fmtT(t.dur)}</span></div></div>
+        <button class="pbtn" onclick="event.stopPropagation();playOnline(${OT.indexOf(t)})"><i class="ti ti-player-play"></i></button>
+      </div>
+    </div>`).join('');
+  navPage('artist');
+}
+function toggleFollow() {
+  if(!currentArtistId)return;
+  const fb=document.getElementById('apfbtn');
+  if(FOLLOWED.has(currentArtistId)){ FOLLOWED.delete(currentArtistId); fb.textContent='+ دنبال کن'; fb.className='apfbtn f'; toast('➖ آنفالو شد'); }
+  else { FOLLOWED.add(currentArtistId); fb.textContent='✓ دنبال شده'; fb.className='apfbtn uf'; addCoins(10,'👤 Follow — '+ARTISTS[currentArtistId].name,'earn'); addXP(20); S.followC=(S.followC||0)+1; save(); toast('✅ دنبال شد! +10 Coin'); }
+  saveFollowed();
+}
+
+// ─── Playlists ────────────────────────────────────────
+function createPlaylist() {
+  const n=prompt('اسم پلی‌لیست:'); if(!n?.trim())return;
+  PLAYLISTS.unshift({id:'pl'+Date.now(),name:n.trim(),tracks:[],ts:Date.now()});
+  savePlaylists(); renderPlaylists(); updProfMenu();
+  toast('✅ پلی‌لیست "'+n+'" ساخته شد');
+}
+function renderPlaylists() {
+  const list=document.getElementById('pl-list'),det=document.getElementById('pl-detail');
+  if(!list)return; det.style.display='none';
+  if(!PLAYLISTS.length){list.innerHTML=`<div class="empty"><i class="ti ti-playlist"></i><p>هنوز پلی‌لیستی نداری<br>دکمه + رو بزن</p></div>`;return;}
+  const COLS=['#1a0a3d','#0a2d1a','#2d1a0a','#0a1a2d'],EMS=['🎵','🌿','🔶','🌊'];
+  list.innerHTML=PLAYLISTS.map(pl=>`
+    <div class="plcard" onclick="openPL('${pl.id}')">
+      <div class="pltop">${COLS.map((c,i)=>`<div class="plcell" style="background:${c}">${EMS[i]}</div>`).join('')}
+        <div class="ploverlay"><div class="plplay"><i class="ti ti-player-play"></i></div></div>
+      </div>
+      <div class="plbody"><div class="plname">${esc(pl.name)}</div><div class="plmeta">${pl.tracks.length} ترک</div></div>
+    </div>`).join('');
+  updProfMenu();
+}
+let activePL=null;
+function openPL(id) {
+  activePL=PLAYLISTS.find(p=>p.id===id); if(!activePL)return;
+  document.getElementById('pl-list').style.display='none';
+  document.getElementById('pl-detail').style.display='';
+  document.getElementById('pl-detail-name').textContent=activePL.name;
+  const tlist=document.getElementById('pl-tracks');
+  if(!activePL.tracks.length){tlist.innerHTML=`<div style="padding:24px;text-align:center;color:var(--mu);font-size:13px">پلی‌لیست خالیه<br>از فید ➕ بزن</div>`;return;}
+  tlist.innerHTML=activePL.tracks.map((t,i)=>`
+    <div class="pltk" onclick="playOnline(${t.idx})">
+      <div class="plnum">${i+1}</div>
+      <div class="lcov" style="background:${t.bg};width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px">${t.emoji}</div>
+      <div class="linf"><div class="lt2">${esc(t.title)}</div><div class="la2">${esc(t.artist)}</div></div>
+      <div class="ldur">${fmtT(t.dur)}</div>
+    </div>`).join('');
+}
+function closePLDetail(){ document.getElementById('pl-list').style.display=''; document.getElementById('pl-detail').style.display='none'; activePL=null; }
+function playPlaylist(){ if(!activePL?.tracks.length)return; playOnline(activePL.tracks[0].idx); toast('▶ '+activePL.name); }
+function addToPlaylist(idx) {
+  const t=OT[idx];
+  if(!PLAYLISTS.length){createPlaylist();return;}
+  const pl=PLAYLISTS[0];
+  if(pl.tracks.find(x=>x.idx===idx)){toast('قبلاً اضافه شده');return;}
+  pl.tracks.push({idx,title:t.title,artist:t.artist,emoji:t.emoji,bg:t.bg,dur:t.dur});
+  savePlaylists(); toast('➕ به "'+pl.name+'" اضافه شد');
+}
+
+// ─── Notifications ────────────────────────────────────
+function pushNotif(title,sub,type='system',action=null) {
+  NOTIFS.unshift({id:'n'+Date.now(),type,title,sub,time:Date.now(),read:false,action});
+  if(NOTIFS.length>50)NOTIFS=NOTIFS.slice(0,50);
+  saveNotifs(); updateNotifBadge();
+}
+function updateNotifBadge() {
+  const c=NOTIFS.filter(n=>!n.read).length;
+  const nd=document.getElementById('notif-ndot'); if(nd)nd.style.display=c>0?'block':'none';
+  const nb=document.getElementById('notif-badge'); if(nb){nb.textContent=c;nb.classList.toggle('on',c>0);}
+  const qn=document.getElementById('qm-notifs'); if(qn){qn.textContent=c;qn.style.display=c>0?'':'none';}
+}
+function renderNotifs() {
+  updateNotifBadge();
+  const list=document.getElementById('notif-list'); if(!list)return;
+  const icons={coin:'🪙',mission:'🎯',artist:'🎵',system:'⚙️'};
+  const bgc={coin:'rgba(251,191,36,.13)',mission:'rgba(124,58,237,.12)',artist:'rgba(52,211,153,.1)',system:'rgba(144,144,184,.1)'};
+  list.innerHTML=NOTIFS.map(n=>`
+    <div class="nitem${n.read?'':' unr'}" onclick="readNotif('${n.id}')">
+      ${!n.read?'<div class="nudot"></div>':''}
+      <div class="nico" style="background:${bgc[n.type]||'var(--bg3)'}">${icons[n.type]||'🔔'}</div>
+      <div class="nbody">
+        <div class="ntitle">${esc(n.title)}</div>
+        <div class="nsub">${esc(n.sub)}</div>
+        <div class="ntime">${ago(n.time)}</div>
+        ${n.action?`<button class="nact" onclick="event.stopPropagation();readNotif('${n.id}');navPage('${n.action}')">مشاهده</button>`:''}
+      </div>
+    </div>`).join('');
+}
+function readNotif(id){ const n=NOTIFS.find(x=>x.id===id); if(n){n.read=true;saveNotifs();renderNotifs();} }
+function markAllRead(){ NOTIFS.forEach(n=>n.read=true); saveNotifs(); renderNotifs(); toast('✅ همه خوانده شد'); }
+
+// ─── Leaderboard ──────────────────────────────────────
+const LBD={
+  coins:   [{n:'Cobra2024',e:'🎧',l:'Gold',v:12840,me:false},{n:'MusicLover',e:'🎵',l:'Platinum',v:9420,me:false},{n:'DeepBeats',e:'🔥',l:'Silver',v:7200,me:false},{n:'You',e:'🎤',l:'',v:0,me:true},{n:'TrackHunter',e:'🌿',l:'Bronze',v:5100,me:false},{n:'SoundWave',e:'🌊',l:'Bronze',v:4800,me:false}],
+  listens: [{n:'AudioFreak',e:'🎧',l:'Platinum',v:847,me:false},{n:'VibeKing',e:'🎵',l:'Gold',v:721,me:false},{n:'You',e:'🎤',l:'',v:0,me:true},{n:'ListenPro',e:'🔥',l:'Silver',v:610,me:false},{n:'MusicNerd',e:'🌿',l:'Silver',v:558,me:false}],
+  level:   [{n:'DiamondEar',e:'💎',l:'Diamond',v:18,me:false},{n:'LegendSound',e:'🏆',l:'Legend',v:16,me:false},{n:'GoldPulse',e:'⭐',l:'Gold',v:12,me:false},{n:'You',e:'🎤',l:'',v:0,me:true},{n:'SilverBeat',e:'🎵',l:'Silver',v:9,me:false}],
+};
+function buildLeaderboard(type) {
+  let data=[...LBD[type]];
+  const mi=data.findIndex(d=>d.me);
+  if(mi>=0){ data[mi].n=S.username||'تو'; data[mi].l=LVLS[Math.min((S.level||1)-1,LVLS.length-1)]; data[mi].v=type==='coins'?(S.coins||0):type==='listens'?(S.listenC||0):(S.level||1); }
+  data.sort((a,b)=>b.v-a.v);
+  const myRank=data.findIndex(d=>d.me)+1; document.getElementById('my-rank').textContent=myRank?'#'+myRank:'—';
+  const suf=type==='coins'?' 🪙':type==='listens'?' ترک':' Lv';
+  const [f,s,t2]=data;
+  document.getElementById('lbpodium').innerHTML=`
+    <div class="lbpod s"><div class="lbpava" style="background:var(--bg3)">${s?.e||'—'}</div><div class="lbpname">${esc(s?.n||'—')}</div><div class="lbpcoin">${(s?.v||0).toLocaleString()}${suf}</div><div style="font-size:16px">🥈</div><div class="lbpbar"></div></div>
+    <div class="lbpod f"><div style="font-size:16px">👑</div><div class="lbpava" style="background:var(--bg3)">${f?.e||'—'}</div><div class="lbpname" style="font-weight:700">${esc(f?.n||'—')}</div><div class="lbpcoin" style="color:var(--am)">${(f?.v||0).toLocaleString()}${suf}</div><div class="lbpbar"></div></div>
+    <div class="lbpod t"><div class="lbpava" style="background:var(--bg3)">${t2?.e||'—'}</div><div class="lbpname">${esc(t2?.n||'—')}</div><div class="lbpcoin">${(t2?.v||0).toLocaleString()}${suf}</div><div style="font-size:16px">🥉</div><div class="lbpbar"></div></div>`;
+  document.getElementById('lb-list').innerHTML=data.slice(3).map((d,i)=>`
+    <div class="lbitem${d.me?' me':''}">
+      <div class="lbrank" style="color:${d.me?'var(--pu)':'var(--mu)'}">#${i+4}</div>
+      <div class="lbava">${d.e}</div>
+      <div class="lbinf"><div class="lbname" style="${d.me?'color:var(--pu);font-weight:600':''}">${esc(d.n)}${d.me?' (تو)':''}</div><div class="lblvl">${d.l}</div></div>
+      <div class="lbcoin">${(d.v||0).toLocaleString()}${suf}</div>
+    </div>`).join('');
+}
+function switchLB(type,btn){ document.querySelectorAll('.lbtab').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); buildLeaderboard(type); }
+
+// ─── Settings ─────────────────────────────────────────
+function buildSettings() {
+  const q=document.getElementById('st-quality'); if(q)q.value=SETTINGS.quality||'medium';
+  const ap=document.getElementById('st-autoplay'); if(ap)ap.checked=!!SETTINGS.autoplay;
+  const sh=document.getElementById('st-shuffle'); if(sh)sh.checked=!!SETTINGS.shuffle;
+  const nc=document.getElementById('st-nc'); if(nc)nc.checked=!!SETTINGS.notifCoin;
+  const nm=document.getElementById('st-nm'); if(nm)nm.checked=!!SETTINGS.notifMission;
+  const sr=document.getElementById('st-ref'); if(sr)sr.textContent=S.ref||'—';
+  calcCacheSize();
+}
+async function calcCacheSize() {
+  const el=document.getElementById('st-cache'); if(!el)return;
+  const c=await dbAll(); el.textContent=c.length+' ترک ذخیره شده';
+}
+async function clearCacheFromSettings(){ await clearCache(); calcCacheSize(); }
+
+// ─── Nav (SINGLE function) ────────────────────────────
+function navTo(id,btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  const pg=document.getElementById('pg-'+id); if(pg)pg.classList.add('on');
+  if(btn)btn.classList.add('on');
+  runPageInit(id);
+}
+function navPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  const pg=document.getElementById('pg-'+id); if(pg)pg.classList.add('on');
+  runPageInit(id);
+}
+function runPageInit(id) {
+  if(id==='wallet')      updWallet();
+  if(id==='profile')     { updProfile(); updateStats(); updateNotifBadge(); updProfMenu(); }
+  if(id==='local')       { renderLib(); updateBadge(); }
+  if(id==='discover')    {}
+  if(id==='artist')      {}
+  if(id==='playlist')    renderPlaylists();
+  if(id==='liked')       renderLiked();
+  if(id==='queue')       renderQueue();
+  if(id==='notifs')      renderNotifs();
+  if(id==='leaderboard') buildLeaderboard('coins');
+  if(id==='settings')    buildSettings();
+  if(id==='missions')    updateMissions();
+  if(id==='video')       {
+    if(!ONLINE){document.getElementById('video-list').style.display='none';document.getElementById('video-offline').style.display='block';}
+    else{document.getElementById('video-list').style.display='';document.getElementById('video-offline').style.display='none';buildVideoFeed();}
+  }
+}
+
+// ─── Overlays / Confirm ───────────────────────────────
+function openOv(id) {
+  if(id==='ov-wd'){ document.getElementById('ov-bal').textContent=S.coins.toLocaleString()+' 🪙'; document.getElementById('ov-toman').textContent='≈ '+(S.coins*15).toLocaleString()+' تومان'; document.getElementById('wd-a').value=''; document.getElementById('wd-c').value=''; }
+  if(id==='ov-ep'){ document.getElementById('ep-n').value=S.username; document.getElementById('ep-h').value=S.handle; }
+  document.getElementById(id).classList.add('on');
+}
+function closeOv(id){ document.getElementById(id).classList.remove('on'); }
+let cfcb=null;
+function openCf(t,m,cb,type='ok'){ document.getElementById('cft').textContent=t; document.getElementById('cfm').textContent=m; const ok=document.getElementById('cfok'); ok.className='cfbtn '+(type==='red'?'red':'ok'); ok.textContent=type==='red'?'پاک کن':'تایید'; cfcb=cb; document.getElementById('cf').classList.add('on'); }
+function closeCf(){ document.getElementById('cf').classList.remove('on'); cfcb=null; }
+document.getElementById('cfok').onclick=()=>{ if(cfcb)cfcb(); closeCf(); };
+
+// ─── Utils ────────────────────────────────────────────
+function toast(msg) {
+  const w=document.getElementById('twrap'),t=document.createElement('div');
+  t.className='toast'; t.textContent=msg; w.innerHTML=''; w.appendChild(t);
+  setTimeout(()=>t.remove(),2200);
+}
+function fmtT(s){ if(!s||isNaN(s))return '--:--'; return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function ago(ts){ const d=(Date.now()-ts)/1000; if(d<60)return 'همین الان'; if(d<3600)return Math.floor(d/60)+' دقیقه پیش'; if(d<86400)return Math.floor(d/3600)+' ساعت پیش'; return Math.floor(d/86400)+' روز پیش'; }
+
+// ─── Keyboard ─────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+  if(e.code==='Space'){e.preventDefault();togglePlay();}
+  if(e.code==='ArrowRight')nextTr();
+  if(e.code==='ArrowLeft')prevTr();
+  if(e.code==='KeyM'){aud.muted=!aud.muted;toast(aud.muted?'🔇 بی‌صدا':'🔊 صدا');}
+  if(e.code==='Escape'){closeVideo();}
+});
+
+// ─── CSS spin for download ────────────────────────────
+const spinStyle=document.createElement('style');
+spinStyle.textContent=`.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}`;
+document.head.appendChild(spinStyle);
+
+// ─── Auth UI Functions ────────────────────────────────
+function showAuthPage() {
+  document.getElementById('auth-page').style.display = 'block';
+  document.getElementById('auth-api-status').textContent = API_AVAILABLE
+    ? '✅ سرور متصله'
+    : '⚠️ سرور در دسترس نیست — فقط Local Mode';
+}
+function hideAuthPage() {
+  document.getElementById('auth-page').style.display = 'none';
+}
+function switchAuthTab(tab) {
+  document.getElementById('form-login').style.display = tab==='login' ? '' : 'none';
+  document.getElementById('form-reg').style.display   = tab==='register' ? '' : 'none';
+  document.getElementById('tab-login').style.background = tab==='login' ? 'var(--pu2)' : 'transparent';
+  document.getElementById('tab-login').style.color      = tab==='login' ? '#fff' : 'var(--mu)';
+  document.getElementById('tab-reg').style.background   = tab==='register' ? 'var(--pu2)' : 'transparent';
+  document.getElementById('tab-reg').style.color        = tab==='register' ? '#fff' : 'var(--mu)';
+}
+
+async function doLogin() {
+  const email = document.getElementById('li-email').value.trim();
+  const pass  = document.getElementById('li-pass').value;
+  const btn   = document.getElementById('li-btn');
+  const err   = document.getElementById('li-err');
+  err.style.display = 'none';
+  if (!email || !pass) { err.textContent='ایمیل و رمز رو وارد کن'; err.style.display='block'; return; }
+  btn.textContent = '...'; btn.disabled = true;
+  try {
+    const d = await apiLogin(email, pass);
+    if (d?.token) {
+      // sync username from API
+      const me = await api('GET','/auth/me');
+      if (me) { S.username = me.username; S.handle = '@'+me.username; S.coins = me.coins; S.xp = me.xp; S.level = me.level; S.ref = me.referral_code; save(); }
+      hideAuthPage(); toast('✅ خوش اومدی ' + (me?.username||''));
+      updHdr(); updProfile(); updateStats();
+    }
+  } catch(e) {
+    err.textContent = e.message || 'خطا در ورود';
+    err.style.display = 'block';
+  }
+  btn.textContent = 'ورود'; btn.disabled = false;
+}
+
+async function doRegister() {
+  const user  = document.getElementById('rg-user').value.trim();
+  const email = document.getElementById('rg-email').value.trim();
+  const pass  = document.getElementById('rg-pass').value;
+  const btn   = document.getElementById('rg-btn');
+  const err   = document.getElementById('rg-err');
+  err.style.display = 'none';
+  if (!user || !email || !pass) { err.textContent='همه فیلدها رو پر کن'; err.style.display='block'; return; }
+  if (pass.length < 6) { err.textContent='رمز حداقل ۶ کاراکتر باشه'; err.style.display='block'; return; }
+  btn.textContent = '...'; btn.disabled = true;
+  try {
+    const d = await apiRegister(user, email, pass);
+    if (d?.token) {
+      S.username = user; S.handle = '@'+user; save();
+      hideAuthPage(); toast('🎉 خوش اومدی ' + user + '!');
+      updHdr(); updProfile();
+    }
+  } catch(e) {
+    err.textContent = e.message || 'خطا در ثبت‌نام';
+    err.style.display = 'block';
+  }
+  btn.textContent = 'ثبت‌نام'; btn.disabled = false;
+}
+
+function skipAuth() {
+  // بدون حساب — فقط Local mode
+  AUTH_TOKEN = null;
+  hideAuthPage();
+  toast('🎵 Local Mode — موزیک‌های خودت رو گوش بده');
+}
+
+// ─── INIT ─────────────────────────────────────────────
+(async()=>{
+  await openDB();
+
+  // device ID برای anti-fraud
+  if (!localStorage.getItem('vibe_device'))
+    localStorage.setItem('vibe_device', 'web_' + Math.random().toString(36).slice(2,10));
+
+  // چک کن backend روشنه؟
+  await checkAPI();
+
+  // اگه token داشت، مستقیم بزن توی اپ
+  if (AUTH_TOKEN) {
+    const me = await api('GET','/auth/me');
+    if (!me) { AUTH_TOKEN=null; localStorage.removeItem('vibe_token'); }
+    else { S.username=me.username; S.handle='@'+me.username; S.coins=me.coins; S.xp=me.xp; S.level=me.level; S.ref=me.referral_code; save(); }
+  }
+
+  // اگه backend هست و لاگین نیست، صفحه لاگین بده
+  if (API_AVAILABLE && !AUTH_TOKEN) {
+    showAuthPage();
+  }
+
+  updHdr(); updateMissions(); updProfile(); updateStats(); updateBadge(); updateNotifBadge(); updProfMenu();
+
+  if (ONLINE) {
+    buildFeed();
+    // sync اطلاعات از API
+    if (AUTH_TOKEN) setTimeout(syncFromAPI, 500);
+  } else {
+    syncOnline();
+  }
+
+  setInterval(save, 30000);
+  setInterval(()=>{ if(CUR.id&&CUR.playing) updWave(CUR.id,CUR.progress); }, 500);
+
+  // logout button در settings
+  const stLogout = document.getElementById('st-logout');
+  if (stLogout) stLogout.style.display = AUTH_TOKEN ? '' : 'none';
+})();
+</script>
+</body>
+</html>
